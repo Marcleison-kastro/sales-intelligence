@@ -60,7 +60,7 @@ BEGIN
 
     SET @NumMes = MONTH(@DataInicial)
     SET @NomeMes = CHOOSE(@NumMes, 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro' , 'Dezembro')
-    SET @AbrevMes = CHOOSE(@NumMEs, 'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez')
+    SET @AbrevMes = CHOOSE(@NumMes, 'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez')
     SET @NumDiaSemana = DATEDIFF(DAY, '19000101', @DataInicial) % 7 + 1
     SET @NomeDiaSemana = CHOOSE(@NumDiaSemana, 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo')
 
