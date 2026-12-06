@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Tickt Médio"
+                  "Property": "Ticket Médio"
                 }
               },
               "queryRef": "Medidas.Tickt Médio",
-              "nativeQueryRef": "Tickt Médio"
+              "nativeQueryRef": "Ticket Médio"
             },
             {
               "field": {

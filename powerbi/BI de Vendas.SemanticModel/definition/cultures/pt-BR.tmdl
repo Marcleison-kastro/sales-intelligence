@@ -1440,7 +1440,7 @@ cultureInfo pt-BR
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
-			          "ConceptualProperty": "Tickt Médio"
+			          "ConceptualProperty": "Ticket Médio"
 			        }
 			      },
 			      "State": "Generated",

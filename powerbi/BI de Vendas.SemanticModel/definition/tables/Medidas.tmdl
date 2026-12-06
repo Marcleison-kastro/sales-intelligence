@@ -25,7 +25,7 @@ table Medidas
 		formatString: 0
 		lineageTag: f7d43f25-becd-4698-9fa9-e198e6387e3e
 
-	measure 'Tickt Médio' = DIVIDE([Faturamento Líquido], [Qtd de Pedidos], 0)
+	measure 'Ticket Médio' = DIVIDE([Faturamento Líquido], [Qtd de Pedidos], 0)
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: f117b11a-08c5-40f7-8ef6-25e3c5e3343c
 
