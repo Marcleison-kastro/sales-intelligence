@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e99d080cb9585df0ded9",
   "position": {
-    "x": 153.45552533238427,
-    "y": 110.11312504766505,
+    "x": 159.31275447313047,
+    "y": 111.11327304695078,
     "z": 0,
-    "height": 217.88224623128352,
-    "width": 1103.4647115946818,
+    "height": 263.56865038004929,
+    "width": 1104.6372992348172,
     "tabOrder": 0
   },
   "visual": {
@@ -153,6 +153,20 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Fat. Ano Anterior"
           }
         }
       ]

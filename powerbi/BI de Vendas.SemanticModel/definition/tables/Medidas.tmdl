@@ -49,9 +49,8 @@ table Medidas
 			RETURN
 			vResultado
 			```
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f73cb71b-13d8-40b2-a447-c2a0b9fe1b35
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Faturamento YoY % Seta' =
 			
@@ -79,9 +78,8 @@ table Medidas
 			RETURN
 			vResultado
 			```
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: d484c31c-a285-4e1d-8eb5-17c2559cf675
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Faturamento MoM % Seta' =
 			
@@ -113,6 +111,60 @@ table Medidas
 		lineageTag: ecf4966b-723f-4813-8203-01c738ff9c3f
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Card Faturamento' =
+			
+			VAR Valor       = [Faturamento Líquido]
+			VAR Cresc       = [Faturamento YoY %]
+			VAR Margem      = DIVIDE([Lucro], [Faturamento Líquido])
+			VAR TemAnterior = NOT ISBLANK(Cresc)
+			VAR Cor         = IF(NOT TemAnterior, "#64748B", IF(Cresc >= 0, "#22C55E", "#EF4444"))
+			VAR Seta        = IF(NOT TemAnterior, "", IF(Cresc >= 0, "▲ ", "▼ "))
+			VAR TextoCresc  = IF(TemAnterior, Seta & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior", "sem ano anterior")
+			VAR TextoValor  = "$ " & FORMAT(Valor / 1000000, "#,0.0") & " mi"
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:14px 16px;background:#111A2E;border:1px solid #1F2D4A;border-radius:12px;color:#E6EDF7'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center'>"
+			& "<span style='font-size:12px;letter-spacing:1px;color:#8EA0BF'>FATURAMENTO</span>"
+			& "<span style='font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid #2F8CFF;color:#2F8CFF'>Margem " & FORMAT(Margem, "0.0%") & "</span>"
+			& "</div>"
+			& "<div style='font-size:32px;font-weight:700;margin-top:6px'>" & TextoValor & "</div>"
+			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & TextoCresc & "</div>"
+			& "</div>"
+		lineageTag: f909ea83-ab5d-4705-97ea-ad5d6751fe76
+
+	measure 'Card Lucro' =
+			
+			VAR Valor    = [Lucro]
+			VAR Anterior = CALCULATE([Lucro], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			VAR Cresc    = DIVIDE(Valor - Anterior, Anterior)
+			VAR UmAno    = HASONEVALUE(Dim_Data[Ano])
+			VAR Cor      = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#22C55E", "#EF4444"))
+			VAR Texto    = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
+			VAR Margem   = FORMAT(DIVIDE([Lucro], [Faturamento Líquido]), "0.0%")
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:14px 16px;background:#111A2E;border:1px solid #1F2D4A;border-radius:12px;color:#E6EDF7'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center'>"
+			& "<span style='font-size:12px;letter-spacing:1px;color:#8EA0BF'>LUCRO</span>"
+			& "<span style='font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid #2F8CFF;color:#2F8CFF'>Margem " & Margem & "</span></div>"
+			& "<div style='font-size:32px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor / 1000000, "#,0.0") & " mi</div>"
+			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
+		lineageTag: 25befd6f-104e-46cc-b81e-acce3c5a0671
+
+	measure 'Card Ticket' =
+			
+			VAR Valor    = [Ticket Médio]
+			VAR Anterior = CALCULATE([Ticket Médio], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			VAR Cresc    = DIVIDE(Valor - Anterior, Anterior)
+			VAR UmAno    = HASONEVALUE(Dim_Data[Ano])
+			VAR Cor      = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#22C55E", "#EF4444"))
+			VAR Texto    = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:14px 16px;background:#111A2E;border:1px solid #1F2D4A;border-radius:12px;color:#E6EDF7'>"
+			& "<div style='font-size:12px;letter-spacing:1px;color:#8EA0BF'>TICKET MÉDIO</div>"
+			& "<div style='font-size:32px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
+			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
+		lineageTag: b7b70689-1d6b-4c1e-a3f5-f7f702b87b74
 
 	partition Medidas = m
 		mode: import
