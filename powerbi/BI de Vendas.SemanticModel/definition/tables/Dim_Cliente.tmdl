@@ -1,0 +1,55 @@
+table Dim_Cliente
+	lineageTag: 071eb4cd-bcd6-4599-9edd-3f110551b65f
+
+	column ID_Cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: 57262c48-f702-4bc1-9da6-426ecab169ee
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Cliente
+		dataType: string
+		lineageTag: d77d6e87-52b0-40ba-9975-750d89050787
+		summarizeBy: none
+		sourceColumn: Nome_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: cd410c52-ee08-4f7e-99ff-741fe6038a8f
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo_Compra
+		dataType: string
+		lineageTag: 1e9ab24d-e04c-4426-a82b-e0f09f8e6c56
+		summarizeBy: none
+		sourceColumn: Grupo_Compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 6cde8eaa-05b9-4908-8f21-b9d856fb828c
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Cliente = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("Localhost", "WideWorldImporters"),
+				  #"Navegação 1" = Origem{[Schema = "Sales_Intelligence", Item = "Dim_Cliente"]}[Data]
+				in
+				  #"Navegação 1"
+
+	annotation PBI_ResultType = Table
+

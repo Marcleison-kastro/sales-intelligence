@@ -1,0 +1,98 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 88.92972211470962,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 552.7170400129005,
+            "y": 550.14740203322344
+          },
+          "nodeIndex": "Dim_Cliente",
+          "nodeLineageTag": "071eb4cd-bcd6-4599-9edd-3f110551b65f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 849.95595351669419,
+            "y": 172.78169562308639
+          },
+          "nodeIndex": "Dim_Data",
+          "nodeLineageTag": "72deaf10-2794-45ae-acf9-d5d3e5ba3a60",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 17.677888653616634,
+            "y": 273.29591510896927
+          },
+          "nodeIndex": "Dim_Produto",
+          "nodeLineageTag": "1f0eb482-6aea-4424-9086-5625d005f4ad",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 334.20864324098551,
+            "y": 152.20536232438417
+          },
+          "nodeIndex": "Fato_Vendas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1116.2780648630774,
+            "y": 323.07370101661172
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "05f368c3-23a4-4df3-bf35-3d6214094569",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 586.60235660256853,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Vendedor",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 71.15871780007825,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

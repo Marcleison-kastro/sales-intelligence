@@ -1,0 +1,16 @@
+relationship AutoDetected_0daf5ed0-dacb-475f-b88a-b9c9962ba74e
+	fromColumn: Fato_Vendas.ID_Cliente
+	toColumn: Dim_Cliente.ID_Cliente
+
+relationship AutoDetected_f8784d20-6314-40d7-a83e-60470cd8d066
+	fromColumn: Fato_Vendas.ID_Produto
+	toColumn: Dim_Produto.ID_Produto
+
+relationship AutoDetected_80ed83bc-a483-44c9-8c35-2dd0840d0952
+	fromColumn: Fato_Vendas.ID_Vendedor
+	toColumn: Dim_Vendedor.ID_Vendedor
+
+relationship 967da6d8-ef51-107b-7564-857e1377d9f4
+	fromColumn: Fato_Vendas.Data
+	toColumn: Dim_Data.Data
+

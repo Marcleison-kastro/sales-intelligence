@@ -1,0 +1,127 @@
+table Medidas
+	lineageTag: 05f368c3-23a4-4df3-bf35-3d6214094569
+
+	measure 'Faturamento Líquido' = SUM(Fato_Vendas[Valor_Liquido])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2916da67-c897-4c13-90e7-df059e8449d4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Faturamento Bruto' = SUM(Fato_Vendas[Valor_Bruto])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1e1b7dd1-536b-4a50-a09f-356a2c003b9c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Qtd de Pedidos' = DISTINCTCOUNT(Fato_Vendas[ID_Fatura])
+		formatString: #,0
+		lineageTag: b1fab7c5-c673-4429-bfaa-3abe2532fc43
+
+	measure 'Qtd de Clientes' = DISTINCTCOUNT(Dim_Cliente[ID_Cliente])
+		formatString: #,0
+		lineageTag: 138bf143-daff-4c3c-a4fb-8ee5944ee253
+
+	measure 'Qtd de Vendedores' = DISTINCTCOUNT(Dim_Vendedor[ID_Vendedor])
+		formatString: 0
+		lineageTag: f7d43f25-becd-4698-9fa9-e198e6387e3e
+
+	measure 'Tickt Médio' = DIVIDE([Faturamento Líquido], [Qtd de Pedidos], 0)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f117b11a-08c5-40f7-8ef6-25e3c5e3343c
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	measure 'Faturamento YoY %' = ```
+			
+			VAR vFaturamentoAnoAnterior =
+			    CALCULATE(
+			        [Faturamento Líquido], 
+			        DATEADD(Dim_Data[Data], -1, YEAR)
+			    )
+			
+			VAR vResultado = 
+			    DIVIDE(
+			        [Faturamento Líquido] - vFaturamentoAnoAnterior,
+			        vFaturamentoAnoAnterior,
+			        0
+			    )
+			
+			RETURN
+			vResultado
+			```
+		lineageTag: f73cb71b-13d8-40b2-a447-c2a0b9fe1b35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento YoY % Seta' =
+			
+			VAR vSeta = IF([Faturamento YoY %] >= 0, "▲", "▼")
+			
+			RETURN
+			vSeta & " " & FORMAT([Faturamento YoY %], "0.0%")
+		lineageTag: cb4e8d31-e3fc-4886-bbce-2641b6b79bc0
+
+	measure 'Faturamento MoM %' = ```
+			
+			VAR vFaturamentoAnoAnterior =
+			    CALCULATE(
+			        [Faturamento Líquido], 
+			        DATEADD(Dim_Data[Data], -1, MONTH)
+			    )
+			
+			VAR vResultado = 
+			    DIVIDE(
+			        [Faturamento Líquido] - vFaturamentoAnoAnterior,
+			        vFaturamentoAnoAnterior,
+			        0
+			    )
+			
+			RETURN
+			vResultado
+			```
+		lineageTag: d484c31c-a285-4e1d-8eb5-17c2559cf675
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento MoM % Seta' =
+			
+			VAR vSeta = IF([Faturamento MoM %] >= 0, "▲", "▼")
+			
+			RETURN
+			vSeta & " " & FORMAT([Faturamento MoM %], "0.0%")
+		lineageTag: a8557719-f263-417b-80d4-240b86f796ab
+
+	measure Imposto = SUM(Fato_Vendas[Imposto])
+		lineageTag: e7e9baa2-c5a3-4459-81da-d95e26577ae6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fat. Ano Anterior' = ```
+			
+			    CALCULATE(
+			        [Faturamento Líquido], 
+			        DATEADD(Dim_Data[Data], -1, YEAR)
+			    )
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9c38cbcb-b984-4221-8e18-685752be6875
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Lucro = SUM(Fato_Vendas[Lucro])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ecf4966b-723f-4813-8203-01c738ff9c3f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				  Origem = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Colunas Removidas" = Table.RemoveColumns(Origem,{"Coluna 1"})
+				in
+				  #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

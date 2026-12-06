@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BI de Vendas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fe36063b-58f4-42de-afa2-b5df6d6ea072"
+  }
+}

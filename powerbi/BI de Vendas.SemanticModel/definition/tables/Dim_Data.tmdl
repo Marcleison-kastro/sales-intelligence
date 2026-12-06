@@ -1,0 +1,108 @@
+table Dim_Data
+	lineageTag: 72deaf10-2794-45ae-acf9-d5d3e5ba3a60
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: fde1e652-69c6-4c5e-8722-18d5e381aa11
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 04517776-8b78-4c61-8a21-fd27117f1e96
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: bb769305-1ad1-4a58-8e90-9c2d748d7461
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes
+		dataType: string
+		lineageTag: 15a18516-9dfc-4f11-9397-40d447337118
+		summarizeBy: none
+		sourceColumn: Nome_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Ano_Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 77faed02-e18e-46b8-83c6-dbda09280d0b
+		summarizeBy: sum
+		sourceColumn: Mes_Ano_Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Ano
+		dataType: string
+		lineageTag: c003cc72-eb7c-4ad6-849b-d75307b057f0
+		summarizeBy: none
+		sourceColumn: Mes_Ano
+		sortByColumn: Mes_Ano_Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 5504e6a4-2e4f-42c3-ae72-4da2d9b3a9dc
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 8be028a5-f0c3-407b-9796-ee8c7f456fc8
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 17ce3a74-dd6a-4bd2-abbd-1d6a6b39f3b6
+		summarizeBy: sum
+		sourceColumn: Dia_Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana_Nome
+		dataType: string
+		lineageTag: 72843cb0-10f7-4c7c-b122-b7cd59b716b1
+		summarizeBy: none
+		sourceColumn: Dia_Semana_Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Data = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("Localhost", "WideWorldImporters"),
+				  #"Navegação 1" = Origem{[Schema = "Sales_Intelligence", Item = "Dim_Data"]}[Data]
+				in
+				  #"Navegação 1"
+
+	annotation PBI_ResultType = Table
+

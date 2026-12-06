@@ -1,0 +1,39 @@
+table Dim_Produto
+	lineageTag: 1f0eb482-6aea-4424-9086-5625d005f4ad
+
+	column ID_Produto
+		dataType: int64
+		formatString: 0
+		lineageTag: c34a4688-1f7a-484b-9b50-c304ce58ac72
+		summarizeBy: none
+		sourceColumn: ID_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Produto
+		dataType: string
+		lineageTag: d5809bef-5cd0-4987-bdc4-ea882c86e99f
+		summarizeBy: none
+		sourceColumn: Nome_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupos_Produto
+		dataType: string
+		lineageTag: 86615468-1201-44c9-a6af-3377cecbf9a3
+		summarizeBy: none
+		sourceColumn: Grupos_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Produto = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("Localhost", "WideWorldImporters"),
+				  #"Navegação 1" = Origem{[Schema = "Sales_Intelligence", Item = "Dim_Produto"]}[Data]
+				in
+				  #"Navegação 1"
+
+	annotation PBI_ResultType = Table
+

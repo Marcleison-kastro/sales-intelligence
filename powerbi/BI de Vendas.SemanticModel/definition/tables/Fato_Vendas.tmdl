@@ -1,0 +1,119 @@
+table Fato_Vendas
+	lineageTag: 4578dd5e-8bd7-4ce5-872b-3afd2b2d08d0
+
+	column ID_Fatura
+		dataType: int64
+		formatString: 0
+		lineageTag: 306c583e-167e-4f88-a5f6-2751e5a406b9
+		summarizeBy: sum
+		sourceColumn: ID_Fatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Linha_Fatura
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b29b9d0-6550-40c2-a73b-05259b477b27
+		summarizeBy: sum
+		sourceColumn: ID_Linha_Fatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 06fb1396-48e1-44ff-a31a-9ff0c57cd30b
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_Cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: c4e92170-c9f6-4a14-b62a-b9c29079b94f
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Produto
+		dataType: int64
+		formatString: 0
+		lineageTag: 196305ca-1c0a-4a95-b25a-810d18d3d532
+		summarizeBy: none
+		sourceColumn: ID_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Vendedor
+		dataType: int64
+		formatString: 0
+		lineageTag: 237b73f2-91b8-459c-93a6-46f31d7d22b5
+		summarizeBy: none
+		sourceColumn: ID_Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: f3009859-d1a8-4195-995b-9b4442d569d2
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Liquido
+		dataType: double
+		lineageTag: da1140c2-903e-470c-915a-a0c2d72549ec
+		summarizeBy: sum
+		sourceColumn: Valor_Liquido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Imposto
+		dataType: double
+		lineageTag: bc32ef92-518f-4fb1-982f-488cfb6fe173
+		summarizeBy: sum
+		sourceColumn: Imposto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Bruto
+		dataType: double
+		lineageTag: 1bd794f0-3b03-419d-87f8-2b1544fa8173
+		summarizeBy: sum
+		sourceColumn: Valor_Bruto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lucro
+		dataType: double
+		lineageTag: 9a2ccb43-4c3f-40e6-9780-adb941b2b31a
+		summarizeBy: sum
+		sourceColumn: Lucro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fato_Vendas = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("Localhost", "WideWorldImporters"),
+				  #"Navegação 1" = Origem{[Schema = "Sales_Intelligence", Item = "Fato_Vendas"]}[Data]
+				in
+				  #"Navegação 1"
+
+	annotation PBI_ResultType = Table
+

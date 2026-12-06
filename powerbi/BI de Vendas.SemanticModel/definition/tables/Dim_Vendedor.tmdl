@@ -1,0 +1,39 @@
+table Dim_Vendedor
+	lineageTag: 28d03b7e-93f8-4cbf-ade9-3582ec5bbeec
+
+	column ID_Vendedor
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b8e33be-0d88-46bd-b627-65dddad92e38
+		summarizeBy: none
+		sourceColumn: ID_Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: bae3032d-0c28-40b1-81d8-bb013ea69c1b
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primeiro_Nome
+		dataType: string
+		lineageTag: c1b5b943-c25e-41b0-80b3-c0638b9b5ca1
+		summarizeBy: none
+		sourceColumn: Primeiro_Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Vendedor = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("Localhost", "WideWorldImporters"),
+				  #"Navegação 1" = Origem{[Schema = "Sales_Intelligence", Item = "Dim_Vendedor"]}[Data]
+				in
+				  #"Navegação 1"
+
+	annotation PBI_ResultType = Table
+

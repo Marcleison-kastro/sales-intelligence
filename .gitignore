@@ -2,3 +2,6 @@
 *.log
 .vs/
 ~$*
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix

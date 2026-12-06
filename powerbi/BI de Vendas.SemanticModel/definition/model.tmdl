@@ -1,0 +1,24 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Cliente","Dim_Data","Dim_Produto","Dim_Vendedor","Fato_Vendas","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Cliente
+ref table Dim_Data
+ref table Dim_Produto
+ref table Dim_Vendedor
+ref table Fato_Vendas
+ref table Medidas
+
+ref cultureInfo pt-BR
+
