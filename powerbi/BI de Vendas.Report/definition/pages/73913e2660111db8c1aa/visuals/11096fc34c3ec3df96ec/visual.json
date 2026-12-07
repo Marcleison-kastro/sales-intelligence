@@ -527,20 +527,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "1abcf8ce2a577754fe4e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Medidas"
-              }
-            },
-            "Property": "Faturamento Líquido"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

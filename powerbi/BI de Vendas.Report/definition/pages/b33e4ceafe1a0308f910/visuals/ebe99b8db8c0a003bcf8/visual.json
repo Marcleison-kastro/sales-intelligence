@@ -4,10 +4,10 @@
   "position": {
     "x": 520.14903352793669,
     "y": 396.379795404477,
-    "z": 4000,
+    "z": 3000,
     "height": 310.42529933650252,
     "width": 299.88255332130058,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "donutChart",
@@ -131,6 +131,19 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "slices": [
+        {
+          "properties": {
+            "innerRadiusRatio": {
+              "expr": {
+                "Literal": {
+                  "Value": "65L"
                 }
               }
             }

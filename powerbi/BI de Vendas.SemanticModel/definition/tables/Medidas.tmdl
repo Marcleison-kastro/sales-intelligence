@@ -114,23 +114,19 @@ table Medidas
 
 	measure 'Card Faturamento' =
 			
-			VAR Valor       = [Faturamento Líquido]
-			VAR Cresc       = [Faturamento YoY %]
-			VAR Margem      = DIVIDE([Lucro], [Faturamento Líquido])
-			VAR TemAnterior = NOT ISBLANK(Cresc)
-			VAR Cor         = IF(NOT TemAnterior, "#64748B", IF(Cresc >= 0, "#22C55E", "#EF4444"))
-			VAR Seta        = IF(NOT TemAnterior, "", IF(Cresc >= 0, "▲ ", "▼ "))
-			VAR TextoCresc  = IF(TemAnterior, Seta & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior", "sem ano anterior")
-			VAR TextoValor  = "$ " & FORMAT(Valor / 1000000, "#,0.0") & " mi"
+			VAR Valor      = [Faturamento Líquido]
+			VAR Anterior   = CALCULATE([Faturamento Líquido], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			VAR Cresc      = DIVIDE(Valor - Anterior, Anterior)
+			VAR UmAno      = HASONEVALUE(Dim_Data[Ano])
+			VAR Cor        = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#16A34A", "#DC2626"))
+			VAR Texto      = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
+			VAR TextoValor = "$ " & FORMAT(Valor, "#,0.00")
+			VAR Tamanho    = IF(LEN(TextoValor) > 15, 22, 26)
 			RETURN
-			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:14px 16px;background:#111A2E;border:1px solid #1F2D4A;border-radius:12px;color:#E6EDF7'>"
-			& "<div style='display:flex;justify-content:space-between;align-items:center'>"
-			& "<span style='font-size:12px;letter-spacing:1px;color:#8EA0BF'>FATURAMENTO</span>"
-			& "<span style='font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid #2F8CFF;color:#2F8CFF'>Margem " & FORMAT(Margem, "0.0%") & "</span>"
-			& "</div>"
-			& "<div style='font-size:32px;font-weight:700;margin-top:6px'>" & TextoValor & "</div>"
-			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & TextoCresc & "</div>"
-			& "</div>"
+			"<div style='" & [Card Estilo] & "'>"
+			& "<div style='font-size:12px;letter-spacing:1px;color:#5B6B8C;height:20px;line-height:20px'>FATURAMENTO</div>"
+			& "<div style='font-size:" & Tamanho & "px;font-weight:700;margin-top:6px;white-space:nowrap'>" & TextoValor & "</div>"
+			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
 		lineageTag: f909ea83-ab5d-4705-97ea-ad5d6751fe76
 
 	measure 'Card Lucro' =
@@ -139,15 +135,13 @@ table Medidas
 			VAR Anterior = CALCULATE([Lucro], SAMEPERIODLASTYEAR(Dim_Data[Data]))
 			VAR Cresc    = DIVIDE(Valor - Anterior, Anterior)
 			VAR UmAno    = HASONEVALUE(Dim_Data[Ano])
-			VAR Cor      = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#22C55E", "#EF4444"))
-			VAR Texto    = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
 			VAR Margem   = FORMAT(DIVIDE([Lucro], [Faturamento Líquido]), "0.0%")
+			VAR Cor      = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#16A34A", "#DC2626"))
+			VAR Texto    = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
 			RETURN
-			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:14px 16px;background:#111A2E;border:1px solid #1F2D4A;border-radius:12px;color:#E6EDF7'>"
-			& "<div style='display:flex;justify-content:space-between;align-items:center'>"
-			& "<span style='font-size:12px;letter-spacing:1px;color:#8EA0BF'>LUCRO</span>"
-			& "<span style='font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid #2F8CFF;color:#2F8CFF'>Margem " & Margem & "</span></div>"
-			& "<div style='font-size:32px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor / 1000000, "#,0.0") & " mi</div>"
+			"<div style='" & [Card Estilo] & "'>"
+			& "<div style='display:flex;justify-content:space-between;align-items:center;height:20px'><span style='font-size:12px;letter-spacing:1px;color:#5B6B8C'>LUCRO</span><span style='font-size:11px;padding:1px 10px;border-radius:999px;background:#DCEBFF;border:1px solid #9CC4FF;color:#1D4ED8'>Margem " & Margem & "</span></div>"
+			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
 			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
 		lineageTag: 25befd6f-104e-46cc-b81e-acce3c5a0671
 
@@ -157,14 +151,43 @@ table Medidas
 			VAR Anterior = CALCULATE([Ticket Médio], SAMEPERIODLASTYEAR(Dim_Data[Data]))
 			VAR Cresc    = DIVIDE(Valor - Anterior, Anterior)
 			VAR UmAno    = HASONEVALUE(Dim_Data[Ano])
-			VAR Cor      = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#22C55E", "#EF4444"))
+			VAR Cor      = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#16A34A", "#DC2626"))
 			VAR Texto    = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
 			RETURN
-			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;padding:14px 16px;background:#111A2E;border:1px solid #1F2D4A;border-radius:12px;color:#E6EDF7'>"
-			& "<div style='font-size:12px;letter-spacing:1px;color:#8EA0BF'>TICKET MÉDIO</div>"
-			& "<div style='font-size:32px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
+			"<div style='" & [Card Estilo] & "'>"
+			& "<div style='font-size:12px;letter-spacing:1px;color:#5B6B8C;height:20px;line-height:20px'>TICKET MÉDIO</div>"
+			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
 			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
 		lineageTag: b7b70689-1d6b-4c1e-a3f5-f7f702b87b74
+
+	measure 'Card Pedidos' =
+			// MUDA: nome
+			VAR Valor    = [Qtd de Pedidos]                                        // MUDA
+			VAR Anterior = CALCULATE([Qtd de Pedidos], SAMEPERIODLASTYEAR(Dim_Data[Data]))   // MUDA
+			VAR Cresc    = DIVIDE(Valor - Anterior, Anterior)
+			VAR UmAno    = HASONEVALUE(Dim_Data[Ano])
+			VAR Cor      = IF(NOT(UmAno) || ISBLANK(Cresc), "#64748B", IF(Cresc >= 0, "#16A34A", "#DC2626"))
+			VAR Texto    = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
+			RETURN
+			"<div style='" & [Card Estilo] & "'>"
+			& "<div style='font-size:12px;letter-spacing:1px;color:#5B6B8C;height:20px;line-height:20px'>PEDIDOS</div>"       // MUDA: rótulo
+			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>" & FORMAT(Valor, "#,0") & "</div>"                 // MUDA: formato
+			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
+		lineageTag: 07de5cfa-256a-46a0-b455-14a742b0ea49
+
+	measure 'Card Clientes' =
+			
+			VAR Valor = DISTINCTCOUNT(Fato_Vendas[ID_Cliente])
+			RETURN
+			"<div style='" & [Card Estilo] & "'>"
+			& "<div style='font-size:12px;letter-spacing:1px;color:#5B6B8C;height:20px;line-height:20px'>CLIENTES</div>"
+			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>" & FORMAT(Valor, "#,0") & "</div></div>"
+		lineageTag: 93db753e-67c0-467a-933d-3e40afe40c2d
+
+	measure 'Card Estilo' =
+			
+			"font-family:Segoe UI,sans-serif;height:104px;box-sizing:border-box;padding:6px 14px 8px;border-radius:12px;overflow:hidden;color:#0B1220;border:1px solid #CFE0FF;border-top:4px solid #2F8CFF;background:linear-gradient(135deg,#FFFFFF 0%,#E8F1FF 100%)"
+		lineageTag: 8cd87155-fafa-49b6-b00e-bba9c00cc930
 
 	partition Medidas = m
 		mode: import
