@@ -684,7 +684,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "dim_vendedore": {
+			    "dim_vendedor": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Dim_Vendedor"
@@ -693,12 +693,12 @@ cultureInfo pt-BR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "dim vendedore": {
+			          "dim vendedor": {
 			            "State": "Generated"
 			          }
 			        },
 			        {
-			          "Dim_Vendedores": {
+			          "Dim_Vendedor": {
 			            "Type": "Noun",
 			            "State": "Generated",
 			            "Weight": 0.99
@@ -706,7 +706,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "dim_vendedore.ID_vendedor": {
+			    "dim_vendedor.ID_vendedor": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Dim_Vendedor",
@@ -769,7 +769,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "dim_vendedore.nome": {
+			    "dim_vendedor.nome": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Dim_Vendedor",
@@ -785,7 +785,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "dim_vendedore.primeiro_nome": {
+			    "dim_vendedor.primeiro_nome": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Dim_Vendedor",
@@ -1369,6 +1369,16 @@ cultureInfo pt-BR
 			          "faturamento líquido": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Faturamento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -1436,7 +1446,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medida.tickt_médio": {
+			    "medida.ticket_médio": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -1446,7 +1456,7 @@ cultureInfo pt-BR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "tickt médio": {
+			          "ticket médio": {
 			            "State": "Generated"
 			          }
 			        }
@@ -1625,20 +1635,9 @@ cultureInfo pt-BR
 			          "fat. ano anterior": {
 			            "State": "Generated"
 			          }
-			        }
-			      ]
-			    },
-			    "dim_tempo.nome_mês": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Dim_tempo",
-			          "ConceptualProperty": "Nome Mês"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
+			        },
 			        {
-			          "Mês": {
+			          "Ano Anterior": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1648,23 +1647,316 @@ cultureInfo pt-BR
 			          }
 			        }
 			      ]
+			    },
+			    "medida.lucro": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Lucro"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lucro": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.card_faturamento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Card Faturamento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "card faturamento": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.card_lucro": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Card Lucro"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "card lucro": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.card_ticket": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Card Ticket"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "card ticket": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ticket": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "card coupon": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "coupon": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "card permit": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "card voucher": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "card receipt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "permit": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "voucher": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "receipt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "card marker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "card sticker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        }
+			      ]
+			    },
+			    "medida.card_pedidos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Card Pedidos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "card pedidos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.card_clientes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Card Clientes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "card clientes": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.card_estilo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Card Estilo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "card estilo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "seletor_de_métrica": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Seletor de Métrica"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "seletor de métrica": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "seletor_de_métrica.seletor_de_métrica": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Seletor de Métrica",
+			          "ConceptualProperty": "Seletor de Métrica"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "seletor de métrica": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "seletor de métrica name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "seletor_de_métrica.seletor_de_métrica_campos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Seletor de Métrica",
+			          "ConceptualProperty": "Seletor de Métrica Campos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "seletor de métrica campos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "seletor_de_métrica.seletor_de_métrica_pedido": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Seletor de Métrica",
+			          "ConceptualProperty": "Seletor de Métrica Pedido"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "seletor de métrica pedido": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
-			    "dim_cliente_has_ID_cliente": {
+			    "fato_venda_has_medida_card_faturamento": {
 			      "Binding": {
-			        "ConceptualEntity": "Dim_Cliente"
+			        "ConceptualEntity": "Fato_Vendas"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "dim_cliente": {
+			        "fato_venda": {
 			          "Target": {
-			            "Entity": "dim_cliente"
+			            "Entity": "fato_venda"
 			          }
 			        },
-			        "dim_cliente.ID_cliente": {
+			        "medida.card_faturamento": {
 			          "Target": {
-			            "Entity": "dim_cliente.ID_cliente"
+			            "Entity": "medida.card_faturamento"
 			          }
 			        }
 			      },
@@ -1672,151 +1964,19 @@ cultureInfo pt-BR
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "dim_cliente"
+			              "Role": "fato_venda"
 			            },
 			            "Object": {
-			              "Role": "dim_cliente.ID_cliente"
+			              "Role": "medida.card_faturamento"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dim_clientes_have_ID_clientes"
+			          "ID": "fato_venda_have_card_faturamento"
 			        }
 			      ]
 			    },
-			    "dim_cliente_has_nome_cliente": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Cliente"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_cliente": {
-			          "Target": {
-			            "Entity": "dim_cliente"
-			          }
-			        },
-			        "dim_cliente.nome_cliente": {
-			          "Target": {
-			            "Entity": "dim_cliente.nome_cliente"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_cliente"
-			            },
-			            "Object": {
-			              "Role": "dim_cliente.nome_cliente"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_clientes_have_nome_clientes"
-			        }
-			      ]
-			    },
-			    "dim_cliente_has_categoria": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Cliente"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_cliente": {
-			          "Target": {
-			            "Entity": "dim_cliente"
-			          }
-			        },
-			        "dim_cliente.categoria": {
-			          "Target": {
-			            "Entity": "dim_cliente.categoria"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_cliente"
-			            },
-			            "Object": {
-			              "Role": "dim_cliente.categoria"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_clientes_have_categorias"
-			        }
-			      ]
-			    },
-			    "dim_cliente_has_grupo_compra": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Cliente"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_cliente": {
-			          "Target": {
-			            "Entity": "dim_cliente"
-			          }
-			        },
-			        "dim_cliente.grupo_compra": {
-			          "Target": {
-			            "Entity": "dim_cliente.grupo_compra"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_cliente"
-			            },
-			            "Object": {
-			              "Role": "dim_cliente.grupo_compra"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_clientes_have_grupo_compras"
-			        }
-			      ]
-			    },
-			    "dim_cliente_has_estado": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Cliente"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_cliente": {
-			          "Target": {
-			            "Entity": "dim_cliente"
-			          }
-			        },
-			        "dim_cliente.estado": {
-			          "Target": {
-			            "Entity": "dim_cliente.estado"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_cliente"
-			            },
-			            "Object": {
-			              "Role": "dim_cliente.estado"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_clientes_have_estado"
-			        }
-			      ]
-			    },
-			    "dim_data_has_data": {
+			    "dim_data_has_medida_card_faturamento": {
 			      "Binding": {
 			        "ConceptualEntity": "Dim_Data"
 			      },
@@ -1827,9 +1987,9 @@ cultureInfo pt-BR
 			            "Entity": "dim_data"
 			          }
 			        },
-			        "dim_data.data": {
+			        "medida.card_faturamento": {
 			          "Target": {
-			            "Entity": "dim_data.data"
+			            "Entity": "medida.card_faturamento"
 			          }
 			        }
 			      },
@@ -1840,511 +2000,16 @@ cultureInfo pt-BR
 			              "Role": "dim_data"
 			            },
 			            "Object": {
-			              "Role": "dim_data.data"
+			              "Role": "medida.card_faturamento"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dim_data_have_data"
+			          "ID": "dim_data_have_card_faturamento"
 			        }
 			      ]
 			    },
-			    "dim_data_has_ano": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.ano": {
-			          "Target": {
-			            "Entity": "dim_data.ano"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.ano"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_anos"
-			        }
-			      ]
-			    },
-			    "dim_data_has_me": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.me": {
-			          "Target": {
-			            "Entity": "dim_data.me"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.me"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_me"
-			        }
-			      ]
-			    },
-			    "dim_data_has_nome_me": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.nome_me": {
-			          "Target": {
-			            "Entity": "dim_data.nome_me"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.nome_me"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_nome_me"
-			        }
-			      ]
-			    },
-			    "dim_data_has_mes_ano_ordem": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.mes_ano_ordem": {
-			          "Target": {
-			            "Entity": "dim_data.mes_ano_ordem"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.mes_ano_ordem"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_mes_ano_ordems"
-			        }
-			      ]
-			    },
-			    "dim_data_has_mes_ano": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.mes_ano": {
-			          "Target": {
-			            "Entity": "dim_data.mes_ano"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.mes_ano"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_mes_anos"
-			        }
-			      ]
-			    },
-			    "dim_data_has_trimestre": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.trimestre": {
-			          "Target": {
-			            "Entity": "dim_data.trimestre"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.trimestre"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_trimestres"
-			        }
-			      ]
-			    },
-			    "dim_data_has_dia": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.dia": {
-			          "Target": {
-			            "Entity": "dim_data.dia"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.dia"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_dias"
-			        }
-			      ]
-			    },
-			    "dim_data_has_dia_semana": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.dia_semana": {
-			          "Target": {
-			            "Entity": "dim_data.dia_semana"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.dia_semana"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_dia_semanas"
-			        }
-			      ]
-			    },
-			    "dim_data_has_dia_semana_nome": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Data"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_data": {
-			          "Target": {
-			            "Entity": "dim_data"
-			          }
-			        },
-			        "dim_data.dia_semana_nome": {
-			          "Target": {
-			            "Entity": "dim_data.dia_semana_nome"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_data"
-			            },
-			            "Object": {
-			              "Role": "dim_data.dia_semana_nome"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_data_have_dia_semana_nome"
-			        }
-			      ]
-			    },
-			    "dim_produto_has_ID_produto": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Produto"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_produto": {
-			          "Target": {
-			            "Entity": "dim_produto"
-			          }
-			        },
-			        "dim_produto.ID_produto": {
-			          "Target": {
-			            "Entity": "dim_produto.ID_produto"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_produto"
-			            },
-			            "Object": {
-			              "Role": "dim_produto.ID_produto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_produtos_have_ID_produtos"
-			        }
-			      ]
-			    },
-			    "dim_produto_has_nome_produto": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Produto"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_produto": {
-			          "Target": {
-			            "Entity": "dim_produto"
-			          }
-			        },
-			        "dim_produto.nome_produto": {
-			          "Target": {
-			            "Entity": "dim_produto.nome_produto"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_produto"
-			            },
-			            "Object": {
-			              "Role": "dim_produto.nome_produto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_produtos_have_nome_produtos"
-			        }
-			      ]
-			    },
-			    "dim_produto_has_grupos_produto": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Produto"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_produto": {
-			          "Target": {
-			            "Entity": "dim_produto"
-			          }
-			        },
-			        "dim_produto.grupos_produto": {
-			          "Target": {
-			            "Entity": "dim_produto.grupos_produto"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_produto"
-			            },
-			            "Object": {
-			              "Role": "dim_produto.grupos_produto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_produtos_have_grupos_produtos"
-			        }
-			      ]
-			    },
-			    "dim_vendedore_has_ID_vendedor": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Vendedor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_vendedore": {
-			          "Target": {
-			            "Entity": "dim_vendedore"
-			          }
-			        },
-			        "dim_vendedore.ID_vendedor": {
-			          "Target": {
-			            "Entity": "dim_vendedore.ID_vendedor"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_vendedore"
-			            },
-			            "Object": {
-			              "Role": "dim_vendedore.ID_vendedor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_vendedores_have_ID_vendedors"
-			        }
-			      ]
-			    },
-			    "dim_vendedore_has_nome": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Vendedor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_vendedore": {
-			          "Target": {
-			            "Entity": "dim_vendedore"
-			          }
-			        },
-			        "dim_vendedore.nome": {
-			          "Target": {
-			            "Entity": "dim_vendedore.nome"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_vendedore"
-			            },
-			            "Object": {
-			              "Role": "dim_vendedore.nome"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_vendedores_have_nome"
-			        }
-			      ]
-			    },
-			    "dim_vendedore_has_primeiro_nome": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Vendedor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_vendedore": {
-			          "Target": {
-			            "Entity": "dim_vendedore"
-			          }
-			        },
-			        "dim_vendedore.primeiro_nome": {
-			          "Target": {
-			            "Entity": "dim_vendedore.primeiro_nome"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_vendedore"
-			            },
-			            "Object": {
-			              "Role": "dim_vendedore.primeiro_nome"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_vendedores_have_primeiro_nome"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_ID_fatura": {
+			    "fato_venda_has_medida_lucro": {
 			      "Binding": {
 			        "ConceptualEntity": "Fato_Vendas"
 			      },
@@ -2355,9 +2020,9 @@ cultureInfo pt-BR
 			            "Entity": "fato_venda"
 			          }
 			        },
-			        "fato_venda.ID_fatura": {
+			        "medida.lucro": {
 			          "Target": {
-			            "Entity": "fato_venda.ID_fatura"
+			            "Entity": "medida.lucro"
 			          }
 			        }
 			      },
@@ -2368,16 +2033,16 @@ cultureInfo pt-BR
 			              "Role": "fato_venda"
 			            },
 			            "Object": {
-			              "Role": "fato_venda.ID_fatura"
+			              "Role": "medida.lucro"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fato_venda_have_ID_faturas"
+			          "ID": "fato_venda_have_lucro"
 			        }
 			      ]
 			    },
-			    "fato_venda_has_ID_linha_fatura": {
+			    "fato_venda_has_medida_fat__ano_anterior": {
 			      "Binding": {
 			        "ConceptualEntity": "Fato_Vendas"
 			      },
@@ -2388,9 +2053,9 @@ cultureInfo pt-BR
 			            "Entity": "fato_venda"
 			          }
 			        },
-			        "fato_venda.ID_linha_fatura": {
+			        "medida.fat__ano_anterior": {
 			          "Target": {
-			            "Entity": "fato_venda.ID_linha_fatura"
+			            "Entity": "medida.fat__ano_anterior"
 			          }
 			        }
 			      },
@@ -2401,540 +2066,12 @@ cultureInfo pt-BR
 			              "Role": "fato_venda"
 			            },
 			            "Object": {
-			              "Role": "fato_venda.ID_linha_fatura"
+			              "Role": "medida.fat__ano_anterior"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fato_venda_have_ID_linha_faturas"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_data": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "fato_venda.data": {
-			          "Target": {
-			            "Entity": "fato_venda.data"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "fato_venda.data"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_data"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_quantidade": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "fato_venda.quantidade": {
-			          "Target": {
-			            "Entity": "fato_venda.quantidade"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "fato_venda.quantidade"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_quantidades"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_valor_liquido": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "fato_venda.valor_liquido": {
-			          "Target": {
-			            "Entity": "fato_venda.valor_liquido"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "fato_venda.valor_liquido"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_valor_liquidos"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_imposto": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "fato_venda.imposto": {
-			          "Target": {
-			            "Entity": "fato_venda.imposto"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "fato_venda.imposto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_impostos"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_valor_bruto": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "fato_venda.valor_bruto": {
-			          "Target": {
-			            "Entity": "fato_venda.valor_bruto"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "fato_venda.valor_bruto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_valor_brutos"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_lucro": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "fato_venda.lucro": {
-			          "Target": {
-			            "Entity": "fato_venda.lucro"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "fato_venda.lucro"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_lucros"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_faturamento_líquido": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.faturamento_líquido": {
-			          "Target": {
-			            "Entity": "medida.faturamento_líquido"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.faturamento_líquido"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_faturamento_líquido"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_faturamento_bruto": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.faturamento_bruto": {
-			          "Target": {
-			            "Entity": "medida.faturamento_bruto"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.faturamento_bruto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_faturamento_bruto"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_qtd_de_pedidos": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.qtd_de_pedidos": {
-			          "Target": {
-			            "Entity": "medida.qtd_de_pedidos"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.qtd_de_pedidos"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_qtd_de_pedidos"
-			        }
-			      ]
-			    },
-			    "dim_cliente_has_medida_qtd_de_clientes": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Cliente"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_cliente": {
-			          "Target": {
-			            "Entity": "dim_cliente"
-			          }
-			        },
-			        "medida.qtd_de_clientes": {
-			          "Target": {
-			            "Entity": "medida.qtd_de_clientes"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_cliente"
-			            },
-			            "Object": {
-			              "Role": "medida.qtd_de_clientes"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_clientes_have_qtd_de_clientes"
-			        }
-			      ]
-			    },
-			    "dim_vendedore_has_medida_qtd_de_vendedores": {
-			      "Binding": {
-			        "ConceptualEntity": "Dim_Vendedor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_vendedore": {
-			          "Target": {
-			            "Entity": "dim_vendedore"
-			          }
-			        },
-			        "medida.qtd_de_vendedores": {
-			          "Target": {
-			            "Entity": "medida.qtd_de_vendedores"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_vendedore"
-			            },
-			            "Object": {
-			              "Role": "medida.qtd_de_vendedores"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_vendedores_have_qtd_de_vendedores"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_tickt_médio": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.tickt_médio": {
-			          "Target": {
-			            "Entity": "medida.tickt_médio"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.tickt_médio"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_tickt_médio"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_faturamento_YoY_": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.faturamento_YoY_": {
-			          "Target": {
-			            "Entity": "medida.faturamento_YoY_"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.faturamento_YoY_"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_faturamento_YoY_"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_faturamento_YoY__seta": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.faturamento_YoY__seta": {
-			          "Target": {
-			            "Entity": "medida.faturamento_YoY__seta"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.faturamento_YoY__seta"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_faturamento_YoY__seta"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_faturamento_MoM_": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.faturamento_MoM_": {
-			          "Target": {
-			            "Entity": "medida.faturamento_MoM_"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.faturamento_MoM_"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_faturamento_MoM_"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_medida_faturamento_MoM__seta": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "medida.faturamento_MoM__seta": {
-			          "Target": {
-			            "Entity": "medida.faturamento_MoM__seta"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "medida.faturamento_MoM__seta"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_faturamento_MoM__seta"
+			          "ID": "fato_venda_have_fat__ano_anterior"
 			        }
 			      ]
 			    },
@@ -2971,7 +2108,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "fato_venda_has_medida_fat__ano_anterior": {
+			    "fato_venda_has_medida_faturamento_MoM__seta": {
 			      "Binding": {
 			        "ConceptualEntity": "Fato_Vendas"
 			      },
@@ -2982,9 +2119,9 @@ cultureInfo pt-BR
 			            "Entity": "fato_venda"
 			          }
 			        },
-			        "medida.fat__ano_anterior": {
+			        "medida.faturamento_MoM__seta": {
 			          "Target": {
-			            "Entity": "medida.fat__ano_anterior"
+			            "Entity": "medida.faturamento_MoM__seta"
 			          }
 			        }
 			      },
@@ -2995,12 +2132,1576 @@ cultureInfo pt-BR
 			              "Role": "fato_venda"
 			            },
 			            "Object": {
-			              "Role": "medida.fat__ano_anterior"
+			              "Role": "medida.faturamento_MoM__seta"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fato_venda_have_fat__ano_anterior"
+			          "ID": "fato_venda_have_faturamento_MoM__seta"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_faturamento_MoM_": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.faturamento_MoM_": {
+			          "Target": {
+			            "Entity": "medida.faturamento_MoM_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.faturamento_MoM_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_faturamento_MoM_"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_faturamento_YoY__seta": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.faturamento_YoY__seta": {
+			          "Target": {
+			            "Entity": "medida.faturamento_YoY__seta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.faturamento_YoY__seta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_faturamento_YoY__seta"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_faturamento_YoY_": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.faturamento_YoY_": {
+			          "Target": {
+			            "Entity": "medida.faturamento_YoY_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.faturamento_YoY_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_faturamento_YoY_"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_ticket_médio": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.ticket_médio": {
+			          "Target": {
+			            "Entity": "medida.ticket_médio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.ticket_médio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_ticket_médio"
+			        }
+			      ]
+			    },
+			    "dim_vendedor_has_medida_qtd_de_vendedores": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Vendedor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_vendedor": {
+			          "Target": {
+			            "Entity": "dim_vendedor"
+			          }
+			        },
+			        "medida.qtd_de_vendedores": {
+			          "Target": {
+			            "Entity": "medida.qtd_de_vendedores"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_vendedor"
+			            },
+			            "Object": {
+			              "Role": "medida.qtd_de_vendedores"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_vendedors_have_qtd_de_vendedores"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_medida_qtd_de_clientes": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Cliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "medida.qtd_de_clientes": {
+			          "Target": {
+			            "Entity": "medida.qtd_de_clientes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "medida.qtd_de_clientes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_qtd_de_clientes"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_qtd_de_pedidos": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.qtd_de_pedidos": {
+			          "Target": {
+			            "Entity": "medida.qtd_de_pedidos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.qtd_de_pedidos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_qtd_de_pedidos"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_faturamento_bruto": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.faturamento_bruto": {
+			          "Target": {
+			            "Entity": "medida.faturamento_bruto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.faturamento_bruto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_faturamento_bruto"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_faturamento_líquido": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.faturamento_líquido": {
+			          "Target": {
+			            "Entity": "medida.faturamento_líquido"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.faturamento_líquido"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_faturamento_líquido"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_lucro": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.lucro": {
+			          "Target": {
+			            "Entity": "fato_venda.lucro"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.lucro"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_lucros"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_valor_bruto": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.valor_bruto": {
+			          "Target": {
+			            "Entity": "fato_venda.valor_bruto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.valor_bruto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_valor_brutos"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_imposto": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.imposto": {
+			          "Target": {
+			            "Entity": "fato_venda.imposto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.imposto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_impostos"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_valor_liquido": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.valor_liquido": {
+			          "Target": {
+			            "Entity": "fato_venda.valor_liquido"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.valor_liquido"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_valor_liquidos"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_quantidade": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.quantidade": {
+			          "Target": {
+			            "Entity": "fato_venda.quantidade"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.quantidade"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_quantidades"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.data": {
+			          "Target": {
+			            "Entity": "fato_venda.data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_data"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_ID_linha_fatura": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.ID_linha_fatura": {
+			          "Target": {
+			            "Entity": "fato_venda.ID_linha_fatura"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.ID_linha_fatura"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_ID_linha_faturas"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_ID_fatura": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "fato_venda.ID_fatura": {
+			          "Target": {
+			            "Entity": "fato_venda.ID_fatura"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "fato_venda.ID_fatura"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_ID_faturas"
+			        }
+			      ]
+			    },
+			    "dim_vendedor_has_primeiro_nome": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Vendedor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_vendedor": {
+			          "Target": {
+			            "Entity": "dim_vendedor"
+			          }
+			        },
+			        "dim_vendedor.primeiro_nome": {
+			          "Target": {
+			            "Entity": "dim_vendedor.primeiro_nome"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_vendedor"
+			            },
+			            "Object": {
+			              "Role": "dim_vendedor.primeiro_nome"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_vendedors_have_primeiro_nome"
+			        }
+			      ]
+			    },
+			    "dim_vendedor_has_nome": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Vendedor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_vendedor": {
+			          "Target": {
+			            "Entity": "dim_vendedor"
+			          }
+			        },
+			        "dim_vendedor.nome": {
+			          "Target": {
+			            "Entity": "dim_vendedor.nome"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_vendedor"
+			            },
+			            "Object": {
+			              "Role": "dim_vendedor.nome"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_vendedors_have_nome"
+			        }
+			      ]
+			    },
+			    "dim_vendedor_has_ID_vendedor": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Vendedor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_vendedor": {
+			          "Target": {
+			            "Entity": "dim_vendedor"
+			          }
+			        },
+			        "dim_vendedor.ID_vendedor": {
+			          "Target": {
+			            "Entity": "dim_vendedor.ID_vendedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_vendedor"
+			            },
+			            "Object": {
+			              "Role": "dim_vendedor.ID_vendedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_vendedors_have_ID_vendedors"
+			        }
+			      ]
+			    },
+			    "dim_produto_has_grupos_produto": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_produto": {
+			          "Target": {
+			            "Entity": "dim_produto"
+			          }
+			        },
+			        "dim_produto.grupos_produto": {
+			          "Target": {
+			            "Entity": "dim_produto.grupos_produto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_produto"
+			            },
+			            "Object": {
+			              "Role": "dim_produto.grupos_produto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_produtos_have_grupos_produtos"
+			        }
+			      ]
+			    },
+			    "dim_produto_has_nome_produto": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_produto": {
+			          "Target": {
+			            "Entity": "dim_produto"
+			          }
+			        },
+			        "dim_produto.nome_produto": {
+			          "Target": {
+			            "Entity": "dim_produto.nome_produto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_produto"
+			            },
+			            "Object": {
+			              "Role": "dim_produto.nome_produto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_produtos_have_nome_produtos"
+			        }
+			      ]
+			    },
+			    "dim_produto_has_ID_produto": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Produto"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_produto": {
+			          "Target": {
+			            "Entity": "dim_produto"
+			          }
+			        },
+			        "dim_produto.ID_produto": {
+			          "Target": {
+			            "Entity": "dim_produto.ID_produto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_produto"
+			            },
+			            "Object": {
+			              "Role": "dim_produto.ID_produto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_produtos_have_ID_produtos"
+			        }
+			      ]
+			    },
+			    "dim_data_has_dia_semana_nome": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.dia_semana_nome": {
+			          "Target": {
+			            "Entity": "dim_data.dia_semana_nome"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.dia_semana_nome"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_dia_semana_nome"
+			        }
+			      ]
+			    },
+			    "dim_data_has_dia_semana": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.dia_semana": {
+			          "Target": {
+			            "Entity": "dim_data.dia_semana"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.dia_semana"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_dia_semanas"
+			        }
+			      ]
+			    },
+			    "dim_data_has_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.dia": {
+			          "Target": {
+			            "Entity": "dim_data.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_dias"
+			        }
+			      ]
+			    },
+			    "dim_data_has_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.trimestre": {
+			          "Target": {
+			            "Entity": "dim_data.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_trimestres"
+			        }
+			      ]
+			    },
+			    "dim_data_has_mes_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.mes_ano": {
+			          "Target": {
+			            "Entity": "dim_data.mes_ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.mes_ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_mes_anos"
+			        }
+			      ]
+			    },
+			    "dim_data_has_mes_ano_ordem": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.mes_ano_ordem": {
+			          "Target": {
+			            "Entity": "dim_data.mes_ano_ordem"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.mes_ano_ordem"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_mes_ano_ordems"
+			        }
+			      ]
+			    },
+			    "dim_data_has_nome_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.nome_me": {
+			          "Target": {
+			            "Entity": "dim_data.nome_me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.nome_me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_nome_me"
+			        }
+			      ]
+			    },
+			    "dim_data_has_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.me": {
+			          "Target": {
+			            "Entity": "dim_data.me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_me"
+			        }
+			      ]
+			    },
+			    "dim_data_has_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.ano": {
+			          "Target": {
+			            "Entity": "dim_data.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_anos"
+			        }
+			      ]
+			    },
+			    "dim_data_has_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "dim_data.data": {
+			          "Target": {
+			            "Entity": "dim_data.data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "dim_data.data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_data"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_estado": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Cliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "dim_cliente.estado": {
+			          "Target": {
+			            "Entity": "dim_cliente.estado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "dim_cliente.estado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_estado"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_grupo_compra": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Cliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "dim_cliente.grupo_compra": {
+			          "Target": {
+			            "Entity": "dim_cliente.grupo_compra"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "dim_cliente.grupo_compra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_grupo_compras"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_categoria": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Cliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "dim_cliente.categoria": {
+			          "Target": {
+			            "Entity": "dim_cliente.categoria"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "dim_cliente.categoria"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_categorias"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_nome_cliente": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Cliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "dim_cliente.nome_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente.nome_cliente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "dim_cliente.nome_cliente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_nome_clientes"
+			        }
+			      ]
+			    },
+			    "dim_cliente_has_ID_cliente": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Cliente"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente"
+			          }
+			        },
+			        "dim_cliente.ID_cliente": {
+			          "Target": {
+			            "Entity": "dim_cliente.ID_cliente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_cliente"
+			            },
+			            "Object": {
+			              "Role": "dim_cliente.ID_cliente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_clientes_have_ID_clientes"
+			        }
+			      ]
+			    },
+			    "seletor_de_métrica_is_named_seletor_de_métrica": {
+			      "Binding": {
+			        "ConceptualEntity": "Seletor de Métrica"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "seletor_de_métrica": {
+			          "Target": {
+			            "Entity": "seletor_de_métrica"
+			          }
+			        },
+			        "seletor_de_métrica.seletor_de_métrica": {
+			          "Target": {
+			            "Entity": "seletor_de_métrica.seletor_de_métrica"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "seletor_de_métrica"
+			            },
+			            "Name": {
+			              "Role": "seletor_de_métrica.seletor_de_métrica"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "seletor_de_métricas_are_names_IDs_of_seletor_de_métricas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "seletor_de_métrica"
+			            },
+			            "Object": {
+			              "Role": "seletor_de_métrica.seletor_de_métrica"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "seletor_de_métricas_have_seletor_de_métricas"
+			        }
+			      ]
+			    },
+			    "dim_data_has_medida_card_lucro": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "medida.card_lucro": {
+			          "Target": {
+			            "Entity": "medida.card_lucro"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "medida.card_lucro"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_card_lucro"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_card_lucro": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.card_lucro": {
+			          "Target": {
+			            "Entity": "medida.card_lucro"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.card_lucro"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_card_lucro"
+			        }
+			      ]
+			    },
+			    "dim_data_has_medida_card_ticket": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "medida.card_ticket": {
+			          "Target": {
+			            "Entity": "medida.card_ticket"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "medida.card_ticket"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_card_ticket"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_card_ticket": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.card_ticket": {
+			          "Target": {
+			            "Entity": "medida.card_ticket"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.card_ticket"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_card_ticket"
+			        }
+			      ]
+			    },
+			    "dim_data_has_medida_card_pedidos": {
+			      "Binding": {
+			        "ConceptualEntity": "Dim_Data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_data": {
+			          "Target": {
+			            "Entity": "dim_data"
+			          }
+			        },
+			        "medida.card_pedidos": {
+			          "Target": {
+			            "Entity": "medida.card_pedidos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_data"
+			            },
+			            "Object": {
+			              "Role": "medida.card_pedidos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_data_have_card_pedidos"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_card_pedidos": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.card_pedidos": {
+			          "Target": {
+			            "Entity": "medida.card_pedidos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.card_pedidos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_card_pedidos"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_medida_card_clientes": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "medida.card_clientes": {
+			          "Target": {
+			            "Entity": "medida.card_clientes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "medida.card_clientes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_card_clientes"
+			        }
+			      ]
+			    },
+			    "medida_has_card_estilo": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.card_estilo": {
+			          "Target": {
+			            "Entity": "medida.card_estilo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.card_estilo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_card_estilo"
 			        }
 			      ]
 			    },
@@ -3096,7 +3797,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "fato_venda_has_dim_vendedore": {
+			    "fato_venda_has_dim_vendedor": {
 			      "Binding": {
 			        "ConceptualEntity": "Fato_Vendas"
 			      },
@@ -3107,9 +3808,9 @@ cultureInfo pt-BR
 			            "Entity": "fato_venda"
 			          }
 			        },
-			        "dim_vendedore": {
+			        "dim_vendedor": {
 			          "Target": {
-			            "Entity": "dim_vendedore"
+			            "Entity": "dim_vendedor"
 			          }
 			        }
 			      },
@@ -3120,17 +3821,17 @@ cultureInfo pt-BR
 			              "Role": "fato_venda"
 			            },
 			            "Object": {
-			              "Role": "dim_vendedore"
+			              "Role": "dim_vendedor"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fato_venda_have_dim_vendedores"
+			          "ID": "fato_venda_have_dim_vendedors"
 			        },
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "dim_vendedore"
+			              "Role": "dim_vendedor"
 			            },
 			            "Object": {
 			              "Role": "fato_venda"
@@ -3138,7 +3839,7 @@ cultureInfo pt-BR
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dim_vendedores_have_fato_venda"
+			          "ID": "dim_vendedors_have_fato_venda"
 			        }
 			      ]
 			    },

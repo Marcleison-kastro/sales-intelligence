@@ -1,0 +1,48 @@
+table 'Seletor de Métrica'
+	lineageTag: 46fd900d-2fbd-4005-a9b4-7046bb96e247
+
+	column 'Seletor de Métrica'
+		lineageTag: f32e8af6-9784-4866-b731-61ad2dfa8acc
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Seletor de Métrica Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'Seletor de Métrica Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seletor de Métrica Campos'
+		isHidden
+		lineageTag: 7a25fb11-1505-490a-bea9-07e051ec46a1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Seletor de Métrica Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seletor de Métrica Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 614bb318-720d-497d-8b61-9a1c859becf0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Seletor de Métrica' = calculated
+		mode: import
+		source =
+				{
+				    ("Faturamento", NAMEOF('Medidas'[Faturamento Líquido]), 0),
+				    ("Lucro", NAMEOF('Medidas'[Lucro]), 1)
+				}
+
+	annotation PBI_Id = 3aa34fdc4d9a4f2fa88969f7f651f8d1
+

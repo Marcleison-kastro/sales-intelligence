@@ -189,6 +189,20 @@ table Medidas
 			"font-family:Segoe UI,sans-serif;height:104px;box-sizing:border-box;padding:6px 14px 8px;border-radius:12px;overflow:hidden;color:#0B1220;border:1px solid #CFE0FF;border-top:4px solid #2F8CFF;background:linear-gradient(135deg,#FFFFFF 0%,#E8F1FF 100%)"
 		lineageTag: 8cd87155-fafa-49b6-b00e-bba9c00cc930
 
+	measure 'Ano Anterior' =
+			
+			VAR Sel = SELECTEDVALUE('Seletor de Métrica'[Seletor de Métrica Pedido], 0)
+			RETURN
+			SWITCH(
+			    Sel,
+			    0, CALCULATE([Faturamento Líquido], SAMEPERIODLASTYEAR(Dim_Data[Data])),
+			    1, CALCULATE([Lucro], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4bf60072-4cd7-488c-a3fb-b8011fc71be2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
 	partition Medidas = m
 		mode: import
 		source =

@@ -3,9 +3,9 @@
   "name": "51fbf34a86d24118701e",
   "position": {
     "x": 159.31260645194092,
-    "y": 154.62694155629561,
+    "y": 180.39809848234486,
     "z": 0,
-    "height": 224.91191499097542,
+    "height": 212.02633652795078,
     "width": 1104.6454991483845,
     "tabOrder": 0
   },
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "Medidas.Faturamento Líquido",
-              "nativeQueryRef": "Faturamento Líquido"
+              "nativeQueryRef": "Faturamento",
+              "displayName": "Faturamento"
             },
             {
               "field": {
@@ -56,11 +57,41 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Fat. Ano Anterior"
+                  "Property": "Ano Anterior"
                 }
               },
-              "queryRef": "Medidas.Fat. Ano Anterior",
-              "nativeQueryRef": "Fat. Ano Anterior"
+              "queryRef": "Medidas.Ano Anterior",
+              "nativeQueryRef": "Ano Anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ano Anterior"
+                }
+              },
+              "queryRef": "Medidas.Ano Anterior",
+              "nativeQueryRef": "Ano Anterior"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Seletor de Métrica"
+                    }
+                  },
+                  "Property": "Seletor de Métrica"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         }
@@ -154,20 +185,6 @@
               }
             }
           }
-        },
-        {
-          "properties": {
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Fat. Ano Anterior"
-          }
         }
       ]
     },
@@ -257,5 +274,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "822fa7f078eefe60496b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Data"
+              }
+            },
+            "Property": "Mes_Ano"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

@@ -19,6 +19,7 @@ ref table Dim_Produto
 ref table Dim_Vendedor
 ref table Fato_Vendas
 ref table Medidas
+ref table 'Seletor de Métrica'
 
 ref cultureInfo pt-BR
 
