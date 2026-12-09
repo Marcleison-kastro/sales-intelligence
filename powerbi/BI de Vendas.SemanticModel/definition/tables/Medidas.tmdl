@@ -203,6 +203,29 @@ table Medidas
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	measure 'Título Evolução' =
+			VAR Sel = SELECTEDVALUE('Seletor de Métrica'[Seletor de Métrica Pedido], 0)
+			RETURN
+			SWITCH(
+			    Sel,
+			    0, "Evolução Mensal - Faturamento Líquido vs Ano Anterior",
+			    1, "Evolução Mensal - Lucro vs Ano Anterior",
+			    "Evolução Mensal"
+			)
+		lineageTag: c291fda0-0ffd-429a-9129-101d9fbc3890
+
+	measure 'Margem de Lucro' = DIVIDE([Lucro], [Faturamento Líquido])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c0a2de1b-37b9-457f-b61b-da59fbfc6d36
+
+	measure 'Clientes Ativos' = DISTINCTCOUNT(Fato_Vendas[ID_Cliente])
+		formatString: #,0
+		lineageTag: 45d65800-e0c4-46ba-b95f-f7e8bca604e2
+
+	measure 'Pedidos por Cliente' = DIVIDE([Qtd de Pedidos], [Clientes Ativos])
+		formatString: #,0.00
+		lineageTag: f0e7ecb1-92ba-4903-a3ae-98bc63c195fa
+
 	partition Medidas = m
 		mode: import
 		source =
