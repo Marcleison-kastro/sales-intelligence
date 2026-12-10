@@ -304,6 +304,10 @@ table Medidas
 			& "<div style='font-size:12px;margin-top:4px;color:#8EA0BF'>lucro sobre faturamento</div></div>"
 		lineageTag: d7b83a5f-8643-42f4-a302-71e76c5794a8
 
+	measure 'Quantidade Vendida' = SUM(Fato_Vendas[Quantidade])
+		formatString: #,0
+		lineageTag: f8065b70-9f14-42df-affa-562ba67389c8
+
 	partition Medidas = m
 		mode: import
 		source =
