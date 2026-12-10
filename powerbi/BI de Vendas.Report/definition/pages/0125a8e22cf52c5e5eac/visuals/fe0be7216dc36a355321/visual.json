@@ -5,7 +5,7 @@
     "x": 208,
     "y": 160,
     "z": 3000,
-    "height": 246,
+    "height": 300,
     "width": 1056,
     "tabOrder": 3000
   },
@@ -203,65 +203,69 @@
           }
         }
       ],
-      "columnFormatting": [
+      "total": [
         {
           "properties": {
-            "columnWidth": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6EDF7'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17263D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "440D"
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
-          },
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {},
           "selector": {
             "metadata": "Dim_Produto.Nome_Produto"
           }
         },
         {
-          "properties": {
-            "columnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "220D"
-                }
-              }
-            }
-          },
+          "properties": {},
           "selector": {
             "metadata": "Medidas.Faturamento Líquido"
           }
         },
         {
-          "properties": {
-            "columnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "190D"
-                }
-              }
-            }
-          },
+          "properties": {},
           "selector": {
             "metadata": "Medidas.Lucro"
           }
         },
         {
           "properties": {
-            "columnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "150D"
-                }
-              }
-            },
-            "formatString": {
-              "expr": {
-                "Literal": {
-                  "Value": "'0.0%'"
-                }
-              }
-            },
             "alignment": {
               "expr": {
                 "Literal": {
@@ -383,7 +387,7 @@
             "spaceAbovePlotArea": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "3D"
                 }
               }
             },
@@ -441,28 +445,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "5D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "10D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "10D"
                 }
               }
             }

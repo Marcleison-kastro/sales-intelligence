@@ -230,16 +230,15 @@ table Medidas
 		formatString: #,0
 		lineageTag: 4223eb31-0b2d-4a75-acc9-b3fecaf78eed
 
-	measure 'Participação Top 10 Produtos' = ```
+	measure 'Participação Top 10 Produtos' =
 			VAR Total = CALCULATE([Faturamento Líquido], ALLSELECTED(Dim_Produto))
 			VAR Top10 = TOPN(10, ALLSELECTED(Dim_Produto), [Faturamento Líquido], DESC)
 			RETURN
 			DIVIDE(CALCULATE([Faturamento Líquido], Top10), Total)
-			```
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 4b07e895-7fff-49b2-b358-e45fdef209c6
 
-	measure 'Produtos para 80%' = ```
+	measure 'Produtos para 80%' =
 			VAR Total = CALCULATE([Faturamento Líquido], ALLSELECTED(Dim_Produto))
 			VAR Base =
 			    ADDCOLUMNS(
@@ -254,11 +253,10 @@ table Medidas
 			            RETURN SUMX(FILTER(Base, [@Fat] >= FatAtual), [@Fat])
 			    )
 			RETURN COUNTROWS(FILTER(ComAcum, [@Acum] - [@Fat] < 0.8 * Total))
-			```
 		formatString: #,0
 		lineageTag: fe1bf135-d2ea-4dd9-9aa9-6d80a145eb3e
 
-	measure '% Acumulado Faturamento' = ```
+	measure '% Acumulado Faturamento' =
 			VAR FatAtual = [Faturamento Líquido]
 			VAR Total = CALCULATE([Faturamento Líquido], ALLSELECTED(Dim_Produto))
 			VAR Acum =
@@ -267,7 +265,6 @@ table Medidas
 			        FILTER(ALLSELECTED(Dim_Produto), [Faturamento Líquido] >= FatAtual)
 			    )
 			RETURN IF(FatAtual > 0, DIVIDE(Acum, Total))
-			```
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 10dbee0e-60a9-4ceb-9771-8adc52c630d9
 
@@ -303,7 +300,7 @@ table Medidas
 			RETURN
 			"<div style='" & [Card Estilo] & "'>"
 			& "<div style='font-size:12px;letter-spacing:1px;color:#A9BDD8;height:20px;line-height:20px'>MARGEM</div>"
-			& "<div style='font-size:18px;font-weight:700;margin-top:6px;white-space:nowrap'>" & FORMAT(Valor, "0.0%") & "</div>"
+			& "<div style='font-size:18px;font-weight:700;margin-top:6px;white-space:nowrap'>" & FORMAT(Valor, "0.00%") & "</div>"
 			& "<div style='font-size:12px;margin-top:4px;color:#8EA0BF'>lucro sobre faturamento</div></div>"
 		lineageTag: d7b83a5f-8643-42f4-a302-71e76c5794a8
 
