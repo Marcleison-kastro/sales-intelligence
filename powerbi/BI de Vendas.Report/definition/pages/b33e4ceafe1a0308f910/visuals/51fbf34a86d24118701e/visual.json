@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Faturamento Líquido"
+                  "Property": "Lucro"
                 }
               },
-              "queryRef": "Medidas.Faturamento Líquido",
-              "nativeQueryRef": "Faturamento",
-              "displayName": "Faturamento"
+              "queryRef": "Medidas.Lucro",
+              "nativeQueryRef": "Lucro",
+              "displayName": "Lucro"
             },
             {
               "field": {
