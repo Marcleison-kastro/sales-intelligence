@@ -121,11 +121,10 @@ table Medidas
 			VAR Cor        = IF(NOT(UmAno) || ISBLANK(Cresc), "#9AAFC9", IF(Cresc >= 0, "#55D6A7", "#FF7A86"))
 			VAR Texto      = IF(NOT(UmAno), "selecione um ano", IF(ISBLANK(Cresc), "sem ano anterior", IF(Cresc >= 0, "▲ ", "▼ ") & FORMAT(ABS(Cresc), "0.0%") & " vs ano anterior"))
 			VAR TextoValor = "$ " & FORMAT(Valor, "#,0.00")
-			VAR Tamanho    = IF(LEN(TextoValor) > 15, 22, 26)
 			RETURN
 			"<div style='" & [Card Estilo] & "'>"
 			& "<div style='font-size:12px;letter-spacing:1px;color:#A9BDD8;height:20px;line-height:20px'>FATURAMENTO LÍQUIDO</div>"
-			& "<div style='font-size:" & Tamanho & "px;font-weight:700;margin-top:6px;white-space:nowrap'>" & TextoValor & "</div>"
+			& "<div style='font-size:18px;font-weight:700;margin-top:6px;white-space:nowrap'>" & TextoValor & "</div>"
 			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
 		lineageTag: f909ea83-ab5d-4705-97ea-ad5d6751fe76
 
@@ -141,7 +140,7 @@ table Medidas
 			RETURN
 			"<div style='" & [Card Estilo] & "'>"
 			& "<div style='display:flex;justify-content:space-between;align-items:center;height:20px'><span style='font-size:12px;letter-spacing:1px;color:#A9BDD8'>LUCRO</span><span style='font-size:11px;padding:1px 10px;border-radius:999px;background:#1B3555;border:1px solid #2D5A86;color:#8DD8FF'>Margem " & Margem & "</span></div>"
-			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
+			& "<div style='font-size:18px;font-weight:700;margin-top:6px;white-space:nowrap'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
 			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
 		lineageTag: 25befd6f-104e-46cc-b81e-acce3c5a0671
 
@@ -156,7 +155,7 @@ table Medidas
 			RETURN
 			"<div style='" & [Card Estilo] & "'>"
 			& "<div style='font-size:12px;letter-spacing:1px;color:#A9BDD8;height:20px;line-height:20px'>TICKET MÉDIO</div>"
-			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
+			& "<div style='font-size:18px;font-weight:700;margin-top:6px;white-space:nowrap'>$ " & FORMAT(Valor, "#,0.00") & "</div>"
 			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
 		lineageTag: b7b70689-1d6b-4c1e-a3f5-f7f702b87b74
 
@@ -171,7 +170,7 @@ table Medidas
 			RETURN
 			"<div style='" & [Card Estilo] & "'>"
 			& "<div style='font-size:12px;letter-spacing:1px;color:#A9BDD8;height:20px;line-height:20px'>PEDIDOS</div>"       // MUDA: rótulo
-			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>" & FORMAT(Valor, "#,0") & "</div>"                 // MUDA: formato
+			& "<div style='font-size:18px;font-weight:700;margin-top:6px;white-space:nowrap'>" & FORMAT(Valor, "#,0") & "</div>" // MUDA: formato
 			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Texto & "</div></div>"
 		lineageTag: 07de5cfa-256a-46a0-b455-14a742b0ea49
 
@@ -180,13 +179,14 @@ table Medidas
 			VAR Valor = DISTINCTCOUNT(Fato_Vendas[ID_Cliente])
 			RETURN
 			"<div style='" & [Card Estilo] & "'>"
-			& "<div style='font-size:12px;letter-spacing:1px;color:#A9BDD8;height:20px;line-height:20px'>CLIENTES</div>"
-			& "<div style='font-size:26px;font-weight:700;margin-top:6px'>" & FORMAT(Valor, "#,0") & "</div></div>"
+			& "<div style='font-size:12px;letter-spacing:1px;color:#A9BDD8;height:20px;line-height:20px'>CLIENTES ATIVOS</div>"
+			& "<div style='font-size:18px;font-weight:700;margin-top:6px;white-space:nowrap'>" & FORMAT(Valor, "#,0") & "</div>"
+			& "<div style='font-size:12px;margin-top:4px;color:#8EA0BF'>com compra no período</div></div>"
 		lineageTag: 93db753e-67c0-467a-933d-3e40afe40c2d
 
 	measure 'Card Estilo' =
 			
-			"font-family:Segoe UI,sans-serif;height:104px;box-sizing:border-box;padding:10px 14px 8px;border-radius:12px;overflow:hidden;color:#EAF2FF;border:1px solid #263957;border-top:3px solid #2F8CFF;background:linear-gradient(135deg,#17263D 0%,#101A2B 100%);box-shadow:0 5px 16px rgba(2,8,23,0.28)"
+			"font-family:Segoe UI,sans-serif;height:104px;box-sizing:border-box;padding:10px 8px 8px;border-radius:12px;overflow:hidden;color:#EAF2FF;border:1px solid #263957;border-top:3px solid #2F8CFF;background:linear-gradient(135deg,#17263D 0%,#101A2B 100%);box-shadow:0 5px 16px rgba(2,8,23,0.28)"
 		lineageTag: 8cd87155-fafa-49b6-b00e-bba9c00cc930
 
 	measure 'Ano Anterior' =

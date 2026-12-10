@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "51fbf34a86d24118701e",
   "position": {
-    "x": 203.82642296057148,
-    "y": 197.96934184101482,
+    "x": 208,
+    "y": 200,
     "z": 0,
-    "height": 189.7694282736355,
-    "width": 1043.7318555049953,
+    "height": 190,
+    "width": 1056,
     "tabOrder": 0
   },
   "visual": {
@@ -271,8 +271,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Evolução Mensal - Métrica Selecionada vs Ano Anterior'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Título Evolução"
                 }
               }
             },
