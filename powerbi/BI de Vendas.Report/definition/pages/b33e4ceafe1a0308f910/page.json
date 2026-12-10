@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "b33e4ceafe1a0308f910",
-  "displayName": "Duplicata de Home",
+  "displayName": "Home",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
