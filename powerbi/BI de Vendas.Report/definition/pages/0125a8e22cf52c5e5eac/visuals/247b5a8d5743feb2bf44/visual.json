@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Card Lucro"
+                  "Property": "Card Participação Top 10 Produtos"
                 }
               },
-              "queryRef": "Medidas.Card Lucro",
-              "nativeQueryRef": "Card Lucro"
+              "queryRef": "Medidas.Card Participação Top 10 Produtos",
+              "nativeQueryRef": "Card Participação Top 10 Produtos"
             }
           ]
         }

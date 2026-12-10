@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Card Ticket"
+                  "Property": "Card Produtos para 80%"
                 }
               },
-              "queryRef": "Medidas.Card Ticket",
-              "nativeQueryRef": "Card Ticket"
+              "queryRef": "Medidas.Card Produtos para 80%",
+              "nativeQueryRef": "Card Produtos para 80%"
             }
           ]
         }

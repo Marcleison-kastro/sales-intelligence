@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Card Faturamento"
+                  "Property": "Card Produtos Vendidos"
                 }
               },
-              "queryRef": "Medidas.Card Faturamento",
-              "nativeQueryRef": "Card Faturamento"
+              "queryRef": "Medidas.Card Produtos Vendidos",
+              "nativeQueryRef": "Card Produtos Vendidos"
             }
           ]
         }

@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Card Pedidos"
+                  "Property": "Card Margem Produtos"
                 }
               },
-              "queryRef": "Medidas.Card Pedidos",
-              "nativeQueryRef": "Card Pedidos"
+              "queryRef": "Medidas.Card Margem Produtos",
+              "nativeQueryRef": "Card Margem Produtos"
             }
           ]
         }
