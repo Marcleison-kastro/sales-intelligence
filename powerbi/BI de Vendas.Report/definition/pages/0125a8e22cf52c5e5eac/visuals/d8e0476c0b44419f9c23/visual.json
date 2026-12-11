@@ -3,7 +3,7 @@
   "name": "d8e0476c0b44419f9c23",
   "position": {
     "x": 723.93522637720207,
-    "y": 160.48402267585226,
+    "y": 150.94127678843157,
     "z": 3500,
     "height": 243.65457457355669,
     "width": 540.02287922312325,
@@ -197,6 +197,25 @@
               "expr": {
                 "Literal": {
                   "Value": "0L"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }

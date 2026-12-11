@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "33041b10ce238d39c213",
   "position": {
-    "x": 208.51208785621679,
-    "y": 152.28410910847293,
+    "x": 208.34685721206247,
+    "y": 143.85854426547172,
     "z": 10000,
-    "height": 37.485319165162572,
-    "width": 1055.4460177441085,
+    "height": 37.195742763715636,
+    "width": 1055.3624028097372,
     "tabOrder": 10000
   },
   "visual": {
@@ -123,7 +123,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''Medidas''[Lucro]'"
+                                "Value": "'''Medidas''[Faturamento Líquido]'"
                               }
                             }
                           ]
@@ -151,7 +151,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''Medidas''[Lucro]'"
+                                      "Value": "'''Medidas''[Faturamento Líquido]'"
                                     }
                                   }
                                 ]
@@ -175,7 +175,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Lucro"
+                            "0": "Faturamento"
                           }
                         ]
                       }

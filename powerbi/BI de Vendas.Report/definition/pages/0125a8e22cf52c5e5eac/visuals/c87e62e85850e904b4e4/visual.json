@@ -3,9 +3,9 @@
   "name": "c87e62e85850e904b4e4",
   "position": {
     "x": 208.51208785621679,
-    "y": 425.22408927981292,
+    "y": 419.36700816025626,
     "z": 4000,
-    "height": 278.79706129089664,
+    "height": 284.65414241045323,
     "width": 1055.4460177441085,
     "tabOrder": 4000
   },
@@ -198,6 +198,27 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "secLogAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignZeros": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "secRoundRange": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

@@ -37,6 +37,9 @@ table Dim_Data
 		lineageTag: 15a18516-9dfc-4f11-9397-40d447337118
 		summarizeBy: none
 		sourceColumn: Nome_Mes
+		sortByColumn: Mes
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
