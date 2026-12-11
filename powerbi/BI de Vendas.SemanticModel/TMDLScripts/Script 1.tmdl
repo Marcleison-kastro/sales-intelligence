@@ -1,0 +1,12 @@
+createOrReplace
+
+	ref table Medidas
+
+		measure 'Faturamento MoM % Seta' =
+				
+				VAR vSeta = IF([Faturamento MoM %] >= 0, "▲", "▼")
+				
+				RETURN
+				vSeta & " " & FORMAT([Faturamento MoM %], "0.0%")
+			lineageTag: a8557719-f263-417b-80d4-240b86f796ab
+

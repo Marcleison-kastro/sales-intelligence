@@ -322,6 +322,12 @@ table Medidas
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
+	measure 'Posição no Ranking' =
+			
+			RANKX(ALLSELECTED(Dim_Produto[Nome_Produto]), [Faturamento Líquido], , DESC)
+		formatString: 0
+		lineageTag: 4a6f11ef-08c3-4c8b-b26a-4b76699bec96
+
 	partition Medidas = m
 		mode: import
 		source =

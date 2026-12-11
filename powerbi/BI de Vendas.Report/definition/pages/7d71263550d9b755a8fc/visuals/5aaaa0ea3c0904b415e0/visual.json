@@ -4,10 +4,10 @@
   "position": {
     "x": 28.913643643389175,
     "y": 626.47551583387724,
-    "z": 11000,
+    "z": 10000,
     "height": 65,
     "width": 145.25444034878103,
-    "tabOrder": 11000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "slicer",

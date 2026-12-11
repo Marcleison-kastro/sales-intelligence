@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "c87e62e85850e904b4e4",
+  "name": "f5ec10c9e831f7b3adf0",
   "position": {
     "x": 208.51208785621679,
     "y": 419.36700816025626,
-    "z": 3000,
+    "z": 10001,
     "height": 284.65414241045323,
     "width": 1055.4460177441085,
-    "tabOrder": 3000
+    "tabOrder": 10001
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
         "Category": {
@@ -32,7 +32,7 @@
             }
           ]
         },
-        "Y": {
+        "X": {
           "projections": [
             {
               "field": {
@@ -42,15 +42,16 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Faturamento Líquido"
+                  "Property": "Posição no Ranking"
                 }
               },
-              "queryRef": "Medidas.Faturamento Líquido",
-              "nativeQueryRef": "Faturamento Líquido"
+              "queryRef": "Medidas.Posição no Ranking",
+              "nativeQueryRef": "Posição no Ranking",
+              "active": true
             }
           ]
         },
-        "Y2": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -68,23 +69,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Medidas"
-                  }
-                },
-                "Property": "Faturamento Líquido"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "objects": {
@@ -132,7 +116,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -156,17 +140,61 @@
                   "Value": "'start'"
                 }
               }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "logAxisScale": {
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "roundRange": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EBEBEB'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Produtos, do maior para o menor faturamento'"
+                }
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EBEBEB'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -201,21 +229,53 @@
                 }
               }
             },
-            "secLogAxisScale": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "switchAxisPosition": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "alignZeros": {
+            "treatNullsAsZero": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "secRoundRange": {
+            "logAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% do faturamento acumulado'"
+                }
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EBEBEB'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -225,62 +285,128 @@
           }
         }
       ],
-      "dataPoint": [
+      "y1AxisReferenceLine": [
         {
           "properties": {
-            "defaultColor": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'80% do faturamento'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.8D"
+                }
+              }
+            },
+            "lineColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#2F8CFF'"
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
                     }
                   }
                 }
               }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.Faturamento Líquido"
-          }
-        },
-        {
-          "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#22D3EE'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Medidas.% Acumulado Faturamento"
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
+            },
+            "width": {
               "expr": {
                 "Literal": {
                   "Value": "3D"
                 }
               }
             },
-            "lineChartType": {
+            "style": {
               "expr": {
                 "Literal": {
-                  "Value": "'straight'"
+                  "Value": "'dashed'"
                 }
               }
             },
-            "showMarker": {
+            "autoScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'back'"
+                }
+              }
+            },
+            "shadeShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Name'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "1"
+          }
+        }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "-20L"
+                }
+              }
+            },
+            "markerShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'circle'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "markers": [
+        {
+          "properties": {
+            "borderShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -344,7 +470,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pareto de Faturamento por Produto'"
+                  "Value": "'Quantos produtos fazem 80% do faturamento?'"
                 }
               }
             }

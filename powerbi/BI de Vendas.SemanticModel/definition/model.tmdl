@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["Dim_Cliente","Dim_Data","Dim_Produto","Dim_Vendedor","Fato_Vendas","Medidas"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
 
 ref table Dim_Cliente
 ref table Dim_Data
