@@ -3,10 +3,10 @@
   "name": "08567edeef9941c3898d",
   "position": {
     "x": 197.96934184101482,
-    "y": 155.79835778020694,
+    "y": 142.9127793171823,
     "z": 0,
-    "height": 245.99740702137936,
-    "width": 506.0518087296947,
+    "height": 261.2234750997788,
+    "width": 506.04595164857511,
     "tabOrder": 0
   },
   "visual": {
@@ -297,7 +297,7 @@
             "spaceAbovePlotArea": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "2D"
                 }
               }
             },
@@ -355,14 +355,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "4D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "3D"
                 }
               }
             },

@@ -3,11 +3,11 @@
   "name": "2bc3392b5ab14b37876b",
   "position": {
     "x": 722.76381015329082,
-    "y": 155.79835778020694,
-    "z": 0,
-    "height": 245.99740702137936,
+    "y": 142.9127793171823,
+    "z": 1000,
+    "height": 261.22581793222668,
     "width": 541.19429544703462,
-    "tabOrder": 0
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -355,14 +355,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "2D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "2D"
                 }
               }
             },

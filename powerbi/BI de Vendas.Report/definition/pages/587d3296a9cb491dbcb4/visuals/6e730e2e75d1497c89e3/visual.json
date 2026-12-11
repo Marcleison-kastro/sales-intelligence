@@ -4,10 +4,10 @@
   "position": {
     "x": 29.285405597783257,
     "y": 441.16550236055684,
-    "z": 0,
+    "z": 4000,
     "height": 65,
     "width": 145,
-    "tabOrder": 0
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -129,7 +129,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2015L"
+                                "Value": "2016L"
                               }
                             }
                           ]

@@ -4,10 +4,10 @@
   "position": {
     "x": 197.96934184101482,
     "y": 418.1955919363449,
-    "z": 0,
+    "z": 2000,
     "height": 285.8255586343646,
     "width": 506.0518087296947,
-    "tabOrder": 0
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -355,14 +355,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "5D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "5D"
                 }
               }
             },

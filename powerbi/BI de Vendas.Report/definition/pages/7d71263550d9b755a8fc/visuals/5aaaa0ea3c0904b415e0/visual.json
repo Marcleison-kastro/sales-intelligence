@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "2f61e454839c7412880d",
+  "name": "5aaaa0ea3c0904b415e0",
   "position": {
-    "x": 27.424155375346349,
-    "y": 471.67145435595137,
-    "z": 0,
-    "height": 76,
-    "width": 145,
-    "tabOrder": 0
+    "x": 28.913643643389175,
+    "y": 626.47551583387724,
+    "z": 11000,
+    "height": 65,
+    "width": 145.25444034878103,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,15 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Data"
+                      "Entity": "Dim_Cliente"
                     }
                   },
-                  "Property": "Ano"
+                  "Property": "Grupo_Compra"
                 }
               },
-              "queryRef": "Dim_Data.Ano",
-              "nativeQueryRef": "Ano",
-              "active": true
+              "queryRef": "Dim_Cliente.Grupo_Compra",
+              "nativeQueryRef": "Grupo Compra",
+              "active": true,
+              "displayName": "Grupo Compra"
             }
           ]
         }
@@ -76,7 +77,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -98,49 +99,7 @@
       ],
       "general": [
         {
-          "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "Dim_Data",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "In": {
-                        "Expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "Ano"
-                            }
-                          }
-                        ],
-                        "Values": [
-                          [
-                            {
-                              "Literal": {
-                                "Value": "2015L"
-                              }
-                            }
-                          ]
-                        ]
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "header": [
