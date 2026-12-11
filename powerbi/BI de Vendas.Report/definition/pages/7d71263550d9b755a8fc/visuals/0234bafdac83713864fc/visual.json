@@ -1,20 +1,35 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "f7943f81350338597b18",
+  "name": "0234bafdac83713864fc",
   "position": {
-    "x": 743.84943229488647,
-    "y": 155.62667165458762,
-    "z": 3000,
-    "height": 250,
-    "width": 520,
-    "tabOrder": 3000
+    "x": 700.50690189897546,
+    "y": 434.59541907110355,
+    "z": 10000,
+    "height": 265.89976866563285,
+    "width": 559.92641228360071,
+    "tabOrder": 10000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Cliente"
+                    }
+                  },
+                  "Property": "Nome_Cliente"
+                }
+              },
+              "queryRef": "Dim_Cliente.Nome_Cliente",
+              "nativeQueryRef": "Nome",
+              "displayName": "Nome"
+            },
             {
               "field": {
                 "Column": {
@@ -27,13 +42,9 @@
                 }
               },
               "queryRef": "Dim_Cliente.Grupo_Compra",
-              "nativeQueryRef": "Grupo_Compra",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "nativeQueryRef": "Grupo",
+              "displayName": "Grupo"
+            },
             {
               "field": {
                 "Measure": {
@@ -42,11 +53,55 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Pedidos por Cliente"
+                  "Property": "Última compra"
                 }
               },
-              "queryRef": "Medidas.Pedidos por Cliente",
-              "nativeQueryRef": "Pedidos por Cliente"
+              "queryRef": "Medidas.Última compra",
+              "nativeQueryRef": "Última compra"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Qtd de Pedidos"
+                }
+              },
+              "queryRef": "Medidas.Qtd de Pedidos",
+              "nativeQueryRef": "Pedidos",
+              "displayName": "Pedidos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Faturamento Líquido"
+                }
+              },
+              "queryRef": "Medidas.Faturamento Líquido",
+              "nativeQueryRef": "Faturamento",
+              "displayName": "Faturamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ticket Médio"
+                }
+              },
+              "queryRef": "Medidas.Ticket Médio",
+              "nativeQueryRef": "Ticket Médio"
             }
           ]
         }
@@ -61,7 +116,7 @@
                     "Entity": "Medidas"
                   }
                 },
-                "Property": "Pedidos por Cliente"
+                "Property": "Faturamento Líquido"
               }
             },
             "direction": "Descending"
@@ -70,114 +125,111 @@
       }
     },
     "objects": {
-      "legend": [
+      "columnHeaders": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6EDF7'"
+                    }
+                  }
                 }
               }
             },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomCenter'"
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17263D'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "7.5D"
                 }
               }
             },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#A9BDD8'"
-                    }
-                  }
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "defaultColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6EDF7'"
+                    }
+                  }
                 }
               }
             },
-            "color": {
+            "fontColorSecondary": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DCE7F7'"
+                      "Value": "'#E6EDF7'"
                     }
                   }
                 }
               }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "defaultColor": {
+            },
+            "backColorPrimary": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3B82F6'"
+                      "Value": "'#111A2E'"
                     }
                   }
                 }
               }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "labelColor": {
+            },
+            "backColorSecondary": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A9BDD8'"
+                      "Value": "'#0F192B'"
                     }
                   }
                 }
@@ -186,7 +238,69 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "7.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6EDF7'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17263D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "7.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -247,7 +361,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos por Cliente por Grupo de Compra'"
+                  "Value": "'Detalhamento da Carteira'"
                 }
               }
             }
@@ -301,7 +415,7 @@
             "spaceAbovePlotArea": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "3D"
                 }
               }
             },
@@ -359,28 +473,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "5D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "4D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "4D"
                 }
               }
             }
@@ -473,7 +587,7 @@
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "2D"
                 }
               }
             }
@@ -502,6 +616,19 @@
                       "Value": "'#111C2E'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
                 }
               }
             }

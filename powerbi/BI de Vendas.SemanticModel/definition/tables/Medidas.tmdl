@@ -308,6 +308,20 @@ table Medidas
 		formatString: #,0
 		lineageTag: f8065b70-9f14-42df-affa-562ba67389c8
 
+	measure 'Última compra' =
+			
+			CALCULATE(
+			    MAX(Fato_Vendas[Data]),
+			    FILTER(
+			        ALL(Dim_Data),
+			        Dim_Data[Data] <= MAX(Dim_Data[Data])
+			    )
+			)
+		formatString: dd/mm/yyyy
+		lineageTag: 8a331175-ca88-4af8-9a0d-c3cea65f597b
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
 	partition Medidas = m
 		mode: import
 		source =
