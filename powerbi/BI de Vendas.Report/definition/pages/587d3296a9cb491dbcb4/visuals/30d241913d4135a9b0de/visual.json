@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "6e730e2e75d1497c89e3",
+  "name": "30d241913d4135a9b0de",
   "position": {
     "x": 29.285405597783257,
-    "y": 441.16550236055684,
-    "z": 4000,
+    "y": 533.16550236055775,
+    "z": 11004,
     "height": 65,
     "width": 145,
-    "tabOrder": 4000
+    "tabOrder": 11004
   },
   "visual": {
     "visualType": "slicer",
@@ -23,11 +23,11 @@
                       "Entity": "Dim_Data"
                     }
                   },
-                  "Property": "Ano"
+                  "Property": "Nome_Mes"
                 }
               },
-              "queryRef": "Dim_Data.Ano",
-              "nativeQueryRef": "Ano",
+              "queryRef": "Dim_Data.Nome_Mes",
+              "nativeQueryRef": "Nome_Mes",
               "active": true
             }
           ]
@@ -98,49 +98,7 @@
       ],
       "general": [
         {
-          "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "Dim_Data",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "In": {
-                        "Expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "Ano"
-                            }
-                          }
-                        ],
-                        "Values": [
-                          [
-                            {
-                              "Literal": {
-                                "Value": "2016L"
-                              }
-                            }
-                          ]
-                        ]
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "header": [

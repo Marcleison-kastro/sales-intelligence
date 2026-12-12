@@ -2546,6 +2546,98 @@ cultureInfo pt-BR
 			    }
 			  },
 			  "Relationships": {
+			    "fato_venda_has_dim_vendedor": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "dim_vendedor": {
+			          "Target": {
+			            "Entity": "dim_vendedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "dim_vendedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_dim_vendedors"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_vendedor"
+			            },
+			            "Object": {
+			              "Role": "fato_venda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_vendedors_have_fato_venda"
+			        }
+			      ]
+			    },
+			    "fato_venda_has_dim_produto": {
+			      "Binding": {
+			        "ConceptualEntity": "Fato_Vendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_venda": {
+			          "Target": {
+			            "Entity": "fato_venda"
+			          }
+			        },
+			        "dim_produto": {
+			          "Target": {
+			            "Entity": "dim_produto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_venda"
+			            },
+			            "Object": {
+			              "Role": "dim_produto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fato_venda_have_dim_produtos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_produto"
+			            },
+			            "Object": {
+			              "Role": "fato_venda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_produtos_have_fato_venda"
+			        }
+			      ]
+			    },
 			    "fato_venda_has_dim_cliente": {
 			      "Binding": {
 			        "ConceptualEntity": "Fato_Vendas"
@@ -4945,98 +5037,6 @@ cultureInfo pt-BR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "dim_clientes_have_ID_clientes"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_dim_produto": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "dim_produto": {
-			          "Target": {
-			            "Entity": "dim_produto"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "dim_produto"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_dim_produtos"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_produto"
-			            },
-			            "Object": {
-			              "Role": "fato_venda"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_produtos_have_fato_venda"
-			        }
-			      ]
-			    },
-			    "fato_venda_has_dim_vendedor": {
-			      "Binding": {
-			        "ConceptualEntity": "Fato_Vendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fato_venda": {
-			          "Target": {
-			            "Entity": "fato_venda"
-			          }
-			        },
-			        "dim_vendedor": {
-			          "Target": {
-			            "Entity": "dim_vendedor"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fato_venda"
-			            },
-			            "Object": {
-			              "Role": "dim_vendedor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fato_venda_have_dim_vendedors"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_vendedor"
-			            },
-			            "Object": {
-			              "Role": "fato_venda"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_vendedors_have_fato_venda"
 			        }
 			      ]
 			    },

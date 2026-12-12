@@ -31,5 +31,17 @@
       }
     ]
   },
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "5a2e4e48dcb64fdabdf9",
+      "target": "4ec24a093d53451e9d20",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5a2e4e48dcb64fdabdf9",
+      "target": "2bc3392b5ab14b37876b",
+      "type": "HighlightFilter"
+    }
+  ]
 }

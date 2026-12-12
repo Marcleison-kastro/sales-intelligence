@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "66625c11a7d9489aa084",
+  "name": "29e510107f73fc8bd5e6",
   "position": {
     "x": 29.285405597783257,
-    "y": 533.16550236055775,
-    "z": 8000,
+    "y": 441.16550236055684,
+    "z": 11003,
     "height": 65,
     "width": 145,
-    "tabOrder": 8000
+    "tabOrder": 11003
   },
   "visual": {
     "visualType": "slicer",
@@ -23,11 +23,11 @@
                       "Entity": "Dim_Data"
                     }
                   },
-                  "Property": "Nome_Mes"
+                  "Property": "Ano"
                 }
               },
-              "queryRef": "Dim_Data.Nome_Mes",
-              "nativeQueryRef": "Nome_Mes",
+              "queryRef": "Dim_Data.Ano",
+              "nativeQueryRef": "Ano",
               "active": true
             }
           ]
@@ -98,7 +98,49 @@
       ],
       "general": [
         {
-          "properties": {}
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "Dim_Data",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Ano"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "2015L"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
         }
       ],
       "header": [
