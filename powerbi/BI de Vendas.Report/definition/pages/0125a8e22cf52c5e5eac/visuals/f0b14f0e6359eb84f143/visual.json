@@ -27,9 +27,9 @@
                 }
               },
               "queryRef": "Dim_Produto.Grupos_Produto",
-              "nativeQueryRef": "Grupos Produto",
+              "nativeQueryRef": "Produtos",
               "active": true,
-              "displayName": "Grupos Produto"
+              "displayName": "Produtos"
             }
           ]
         }

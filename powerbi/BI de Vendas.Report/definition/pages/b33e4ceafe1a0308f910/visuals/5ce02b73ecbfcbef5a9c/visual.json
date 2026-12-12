@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "4514839a1b285b265bb1",
+  "name": "5ce02b73ecbfcbef5a9c",
   "position": {
     "x": 29.285405597783257,
     "y": 533.16550236055775,
-    "z": 9000,
+    "z": 12001,
     "height": 65,
     "width": 145,
-    "tabOrder": 9000
+    "tabOrder": 12001
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "Dim_Data.Nome_Mes",
-              "nativeQueryRef": "Nome_Mes",
-              "active": true
+              "nativeQueryRef": "Mês",
+              "active": true,
+              "displayName": "Mês"
             }
           ]
         }

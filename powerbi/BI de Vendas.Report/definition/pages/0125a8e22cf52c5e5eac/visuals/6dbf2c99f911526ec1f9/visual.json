@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "Dim_Data.Nome_Mes",
-              "nativeQueryRef": "Nome_Mes",
-              "active": true
+              "nativeQueryRef": "Mês",
+              "active": true,
+              "displayName": "Mês"
             }
           ]
         }

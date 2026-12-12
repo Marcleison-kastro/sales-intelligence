@@ -164,6 +164,17 @@
                   "Value": "12D"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9EB2CC'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -269,6 +280,17 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9EB2CC'"
+                    }
+                  }
                 }
               }
             }
