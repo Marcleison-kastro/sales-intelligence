@@ -403,6 +403,44 @@ table Medidas
 			& "</div>"
 		lineageTag: 9a1f0ec2-707b-4e0e-90e8-54c07a8dc4f7
 
+	measure 'Tooltip Grupo Produto' =
+			
+			VAR Grupo  = SELECTEDVALUE(Dim_Produto[Grupos_Produto], "")
+			VAR Luc    = [Lucro]
+			VAR Fat    = [Faturamento Líquido]
+			VAR TotLuc = CALCULATE([Lucro], REMOVEFILTERS(Dim_Produto[Grupos_Produto]))
+			VAR Prod   = DISTINCTCOUNT(Fato_Vendas[ID_Produto])
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;box-sizing:border-box;height:100%;padding:10px 14px;background:#111A2E;color:#E6EDF7;border:1px solid #1F2D4A;border-radius:10px;overflow:hidden'>"
+			& "<div style='font-size:13px;font-weight:700;color:#2F8CFF;margin-bottom:6px'>" & Grupo & "</div>"
+			& "<div style='font-size:11px;letter-spacing:1px;color:#8EA0BF'>LUCRO</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Luc, "#,0.00") & "</div>"
+			& "<div style='font-size:11px;color:#8EA0BF'>" & FORMAT(DIVIDE(Luc, TotLuc), "0.0%") & " do lucro total</div>"
+			& "<div style='font-size:11px;letter-spacing:1px;color:#8EA0BF;margin-top:6px'>FATURAMENTO</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Fat, "#,0.00") & "</div>"
+			& "<div style='font-size:11px;color:#8EA0BF'>margem " & FORMAT(DIVIDE(Luc, Fat), "0.0%") & " &nbsp;|&nbsp; " & FORMAT(Prod, "0") & " produtos com venda</div>"
+			& "</div>"
+		lineageTag: 7bafc623-3fbb-4ca5-8073-bf9fd7b39caf
+
+	measure 'Tooltip Vendedor' =
+			
+			VAR Vend     = SELECTEDVALUE(Dim_Vendedor[Nome], "")
+			VAR Fat      = [Faturamento Líquido]
+			VAR Ant      = CALCULATE([Faturamento Líquido], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			VAR Variacao = DIVIDE(Fat - Ant, Ant)
+			VAR Cor      = IF(ISBLANK(Variacao), "#64748B", IF(Variacao >= 0, "#22C55E", "#EF4444"))
+			VAR Txt      = IF(ISBLANK(Variacao), "sem comparação", IF(Variacao >= 0, "▲ ", "▼ ") & FORMAT(ABS(Variacao), "0.0%"))
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;box-sizing:border-box;height:100%;padding:10px 14px;background:#111A2E;color:#E6EDF7;border:1px solid #1F2D4A;border-radius:10px;overflow:hidden'>"
+			& "<div style='font-size:13px;font-weight:700;color:#2F8CFF;margin-bottom:6px'>" & Vend & "</div>"
+			& "<div style='font-size:11px;letter-spacing:1px;color:#8EA0BF'>FATURAMENTO</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Fat, "#,0.00") & "</div>"
+			& "<div style='font-size:11px;letter-spacing:1px;color:#8EA0BF;margin-top:6px'>ANO ANTERIOR</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Ant, "#,0.00") & "</div>"
+			& "<div style='font-size:12px;margin-top:4px;color:" & Cor & "'>" & Txt & " vs ano anterior</div>"
+			& "</div>"
+		lineageTag: f59ad82c-2542-4fa2-9215-6e5255a77363
+
 	partition Medidas = m
 		mode: import
 		source =
