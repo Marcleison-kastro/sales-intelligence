@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d301c8429919c22341a8",
   "position": {
-    "x": 197.96934184101482,
-    "y": 192.11226072145817,
+    "x": 208.51208785621679,
+    "y": 186.08373800851149,
     "z": 9000,
-    "height": 214,
-    "width": 515.42313852098528,
+    "height": 214.3644833108778,
+    "width": 515.41142435874622,
     "tabOrder": 9000
   },
   "visual": {
@@ -42,12 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Faturamento Líquido"
+                  "Property": "Lucro"
                 }
               },
-              "queryRef": "Medidas.Faturamento Líquido",
-              "nativeQueryRef": "Faturamento",
-              "displayName": "Faturamento"
+              "queryRef": "Medidas.Lucro",
+              "nativeQueryRef": "Lucro",
+              "displayName": "Lucro"
             },
             {
               "field": {

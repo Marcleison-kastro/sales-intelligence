@@ -53,6 +53,32 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "fundo17128736469339167.png",
+          "path": "fundo17128736469339167.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo5895089184855398.png",
+          "path": "fundo5895089184855398.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo8455034214890579.png",
+          "path": "fundo8455034214890579.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo8671119639664313.png",
+          "path": "fundo8671119639664313.png",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {
