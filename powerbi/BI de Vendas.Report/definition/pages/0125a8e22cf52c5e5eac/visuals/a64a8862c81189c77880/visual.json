@@ -133,6 +133,22 @@
             "id": "default"
           }
         }
+      ],
+      "pages": [
+        {
+          "properties": {
+            "showPage": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "5dd4b1c15f0633f3e9ce"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
