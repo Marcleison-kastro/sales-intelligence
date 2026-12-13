@@ -54,10 +54,16 @@ Vendedores: faturamento e crescimento contra o ano anterior por vendedor, evolu�
 ![Página Desempenho Comercial do relatório](docs/img/comercial.png)
 
 ## Como reproduzir
-1. Restaurar o WideWorldImporters-Full.bak (repositório microsoft/sql-server-samples).
-2. Executar, em ordem, os scripts da pasta sql: 01 a 05.
-3. Abrir powerbi/BI de Vendas.pbip no Power BI Desktop e apontar para o seu servidor SQL.
-4. O relatório usa o visual HTML Content (AppSource) nos cartões.
+
+Testado em um banco restaurado do zero, a partir de um clone deste repositório, no SQL Server 2025 Developer.
+
+1. Restaure o WideWorldImporters-Full.bak (repositório microsoft/sql-server-samples, seção de releases).
+2. No SSMS, selecione o banco restaurado na barra de ferramentas (os scripts não têm USE) e execute, em ordem, os arquivos 01 a 05 da pasta sql.
+3. Confira: Fato_Vendas deve ter 228.265 linhas, faturamento bruto de 198.043.439,45 e líquido de 172.261.341,20.
+4. Abra powerbi/BI de Vendas.pbip no Power BI Desktop. Se o seu servidor ou o nome do banco forem diferentes de "localhost" e "WideWorldImporters", altere em Transformar dados, Configurações da fonte de dados.
+5. O relatório usa o visual HTML Content (AppSource) nos cartões e nas dicas de ferramenta.
+
+Requisitos: SQL Server 2017 ou superior (a Dim_Produto usa STRING_AGG).
 
 ## Limitações
 - Os dados são fictícios e muito uniformes: clientes, vendedores e grupos de compra variam pouco entre si.
