@@ -328,6 +328,54 @@ table Medidas
 		formatString: 0
 		lineageTag: 4a6f11ef-08c3-4c8b-b26a-4b76699bec96
 
+	measure 'Tooltip Evolução' =
+			
+			VAR Mes     = SELECTEDVALUE(Dim_Data[Mes_Ano], "")
+			VAR Fat     = [Faturamento Líquido]
+			VAR FatMes  = CALCULATE([Faturamento Líquido], DATEADD(Dim_Data[Data], -1, MONTH))
+			VAR FatAno  = CALCULATE([Faturamento Líquido], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			VAR Luc     = [Lucro]
+			VAR LucMes  = CALCULATE([Lucro], DATEADD(Dim_Data[Data], -1, MONTH))
+			VAR LucAno  = CALCULATE([Lucro], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			VAR V1 = DIVIDE(Fat - FatMes, FatMes)
+			VAR V2 = DIVIDE(Fat - FatAno, FatAno)
+			VAR V3 = DIVIDE(Luc - LucMes, LucMes)
+			VAR V4 = DIVIDE(Luc - LucAno, LucAno)
+			VAR T1 = IF(ISBLANK(V1), "<span style='color:#64748B'>sem comparação</span>", "<span style='color:" & IF(V1 >= 0, "#22C55E", "#EF4444") & "'>" & IF(V1 >= 0, "▲ ", "▼ ") & FORMAT(ABS(V1), "0.0%") & "</span>")
+			VAR T2 = IF(ISBLANK(V2), "<span style='color:#64748B'>sem comparação</span>", "<span style='color:" & IF(V2 >= 0, "#22C55E", "#EF4444") & "'>" & IF(V2 >= 0, "▲ ", "▼ ") & FORMAT(ABS(V2), "0.0%") & "</span>")
+			VAR T3 = IF(ISBLANK(V3), "<span style='color:#64748B'>sem comparação</span>", "<span style='color:" & IF(V3 >= 0, "#22C55E", "#EF4444") & "'>" & IF(V3 >= 0, "▲ ", "▼ ") & FORMAT(ABS(V3), "0.0%") & "</span>")
+			VAR T4 = IF(ISBLANK(V4), "<span style='color:#64748B'>sem comparação</span>", "<span style='color:" & IF(V4 >= 0, "#22C55E", "#EF4444") & "'>" & IF(V4 >= 0, "▲ ", "▼ ") & FORMAT(ABS(V4), "0.0%") & "</span>")
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;box-sizing:border-box;height:100%;padding:10px 14px;background:#111A2E;color:#E6EDF7;border:1px solid #1F2D4A;border-radius:10px;overflow:hidden'>"
+			& "<div style='font-size:13px;font-weight:700;color:#2F8CFF;margin-bottom:6px'>" & Mes & "</div>"
+			& "<div style='margin-bottom:8px'><div style='font-size:11px;letter-spacing:1px;color:#8EA0BF'>FATURAMENTO</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Fat, "#,0.00") & "</div>"
+			& "<div style='font-size:11px'>vs mês anterior " & T1 & " &nbsp; vs ano anterior " & T2 & "</div></div>"
+			& "<div><div style='font-size:11px;letter-spacing:1px;color:#8EA0BF'>LUCRO</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Luc, "#,0.00") & "</div>"
+			& "<div style='font-size:11px'>vs mês anterior " & T3 & " &nbsp; vs ano anterior " & T4 & "</div></div>"
+			& "</div>"
+		lineageTag: b3943ab6-570c-45a2-820c-e5ca847470c5
+
+	measure 'Tooltip Quantidade' =
+			
+			VAR Mes    = SELECTEDVALUE(Dim_Data[Mes_Ano], "")
+			VAR Qtd    = [Quantidade Vendida]
+			VAR QtdMes = CALCULATE([Quantidade Vendida], DATEADD(Dim_Data[Data], -1, MONTH))
+			VAR QtdAno = CALCULATE([Quantidade Vendida], SAMEPERIODLASTYEAR(Dim_Data[Data]))
+			VAR V1 = DIVIDE(Qtd - QtdMes, QtdMes)
+			VAR V2 = DIVIDE(Qtd - QtdAno, QtdAno)
+			VAR T1 = IF(ISBLANK(V1), "<span style='color:#64748B'>sem comparação</span>", "<span style='color:" & IF(V1 >= 0, "#22C55E", "#EF4444") & "'>" & IF(V1 >= 0, "▲ ", "▼ ") & FORMAT(ABS(V1), "0.0%") & "</span>")
+			VAR T2 = IF(ISBLANK(V2), "<span style='color:#64748B'>sem comparação</span>", "<span style='color:" & IF(V2 >= 0, "#22C55E", "#EF4444") & "'>" & IF(V2 >= 0, "▲ ", "▼ ") & FORMAT(ABS(V2), "0.0%") & "</span>")
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;box-sizing:border-box;height:100%;padding:10px 14px;background:#111A2E;color:#E6EDF7;border:1px solid #1F2D4A;border-radius:10px;overflow:hidden'>"
+			& "<div style='font-size:13px;font-weight:700;color:#2F8CFF;margin-bottom:6px'>" & Mes & "</div>"
+			& "<div style='font-size:11px;letter-spacing:1px;color:#8EA0BF'>QUANTIDADE VENDIDA</div>"
+			& "<div style='font-size:20px;font-weight:700'>" & FORMAT(Qtd, "#,0") & "</div>"
+			& "<div style='font-size:11px;margin-top:4px'>vs mês anterior " & T1 & " &nbsp; vs ano anterior " & T2 & "</div>"
+			& "</div>"
+		lineageTag: b43f0410-4305-426a-953b-e4f94f3714c4
+
 	partition Medidas = m
 		mode: import
 		source =
