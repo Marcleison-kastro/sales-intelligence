@@ -376,6 +376,33 @@ table Medidas
 			& "</div>"
 		lineageTag: b43f0410-4305-426a-953b-e4f94f3714c4
 
+	measure 'Tooltip Pareto' =
+			
+			VAR Produto = SELECTEDVALUE(Dim_Produto[Nome_Produto], "")
+			VAR Fat     = [Faturamento Líquido]
+			VAR Luc     = [Lucro]
+			VAR Base =
+			    FILTER(
+			        CALCULATETABLE(VALUES(Dim_Produto[Nome_Produto]), REMOVEFILTERS(Dim_Produto[Nome_Produto])),
+			        [Faturamento Líquido] > 0
+			    )
+			VAR Qtd   = COUNTROWS(Base)
+			VAR Total = SUMX(Base, [Faturamento Líquido])
+			VAR Pos   = COUNTROWS(FILTER(Base, [Faturamento Líquido] > Fat)) + 1
+			VAR Acum  = SUMX(FILTER(Base, [Faturamento Líquido] >= Fat), [Faturamento Líquido])
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;box-sizing:border-box;height:100%;padding:10px 14px;background:#111A2E;color:#E6EDF7;border:1px solid #1F2D4A;border-radius:10px;overflow:hidden'>"
+			& "<div style='font-size:13px;font-weight:700;color:#2F8CFF;margin-bottom:6px'>" & Produto & "</div>"
+			& "<div style='font-size:11px;color:#8EA0BF'>Posição " & FORMAT(Pos, "0") & " de " & FORMAT(Qtd, "0") & "</div>"
+			& "<div style='font-size:11px;letter-spacing:1px;color:#8EA0BF;margin-top:6px'>FATURAMENTO</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Fat, "#,0.00") & "</div>"
+			& "<div style='font-size:11px;color:#8EA0BF'>" & FORMAT(DIVIDE(Fat, Total), "0.00%") & " do total, acumulado " & FORMAT(DIVIDE(Acum, Total), "0.0%") & "</div>"
+			& "<div style='font-size:11px;letter-spacing:1px;color:#8EA0BF;margin-top:6px'>LUCRO</div>"
+			& "<div style='font-size:18px;font-weight:700'>$ " & FORMAT(Luc, "#,0.00") & "</div>"
+			& "<div style='font-size:11px;color:#8EA0BF'>margem " & FORMAT(DIVIDE(Luc, Fat), "0.0%") & "</div>"
+			& "</div>"
+		lineageTag: 9a1f0ec2-707b-4e0e-90e8-54c07a8dc4f7
+
 	partition Medidas = m
 		mode: import
 		source =

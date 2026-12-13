@@ -389,7 +389,7 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "-20L"
+                  "Value": "-17L"
                 }
               }
             },
@@ -655,6 +655,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'a56b26a3ecbb31935b05'"
                 }
               }
             }
