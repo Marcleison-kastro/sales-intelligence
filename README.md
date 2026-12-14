@@ -28,7 +28,8 @@ WideWorldImporters (SQL Server) -> schema Sales_Intelligence (dimensões e fato)
 
 ## Achados (2015)
 - A carteira de clientes é pulverizada: os 10 maiores clientes somam 2,6% do faturamento.
-- O portfólio de produtos é concentrado: 67 dos 219 produtos vendidos fazem 80% do faturamento.
+- O portfólio é mais concentrado que a carteira de clientes: 67 dos 219 produtos vendidos (31%) fazem 80% do faturamento, enquanto os 10 maiores clientes somam 2,6%.
+- Entre os 10 maiores produtos em faturamento, a margem vai de 40% a 85%, e o nº 1 em faturamento (Air cushion machine) é o nº 2 em lucro.
 - A margem geral é de 49,9%.
 
 ## Páginas
