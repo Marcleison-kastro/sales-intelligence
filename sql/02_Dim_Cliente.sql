@@ -16,7 +16,11 @@
    3. Estado vem da cidade de entrega (DeliveryCityID), não da postal.
       Por quê: a cidade postal é a da caixa postal, não a do cliente.
    4. Contato, endereço e logística ficaram de fora.
-      Por quê: nenhum visual usa essas colunas. */
+      Por quê: nenhum visual usa essas colunas. 
+	  
+   5. Histórico: Sales.Customers_Archive tem 51 linhas de versões anteriores
+      (46 clientes alterados), mas nenhum mudou de categoria ou de grupo de compra.
+      Por quê: a versão atual de cada cliente basta para o modelo. */
 
 CREATE OR ALTER VIEW Sales_Intelligence.Dim_Cliente AS
 SELECT 
